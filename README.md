@@ -17,13 +17,28 @@ npm run preview   # serves dist/
 
 | Change | File |
 | - | - |
-| Text of a page, and its card on the front page | `src/content/pages/<page>.md` |
+| Text of a page | See [Pages](#pages) |
+| Card of a page on the front page | `card`, `components` and `illustration` in the file of the page |
 | State, purpose and documentation link of a component | `src/data/status.yaml` |
 | Repositories and licences | `src/data/repositories.yaml` |
 | Boxes and wires of the overview diagram | `src/lib/overview.ts` |
+| Main menu | `src/components/Header.astro` |
+| Redirects of old addresses | `astro.config.mjs` |
 | Colours of both themes | `src/styles/global.css` |
 
 The cards, the status table and the overview diagram read `status.yaml`. Only components on `main` of their repository count as available. `src/content.config.ts` defines the fields, and the build fails on an unknown state or field.
+
+## Pages
+
+| Address | Text |
+| - | - |
+| `/` | `src/content/pages/home.md` |
+| `/use/` | `src/content/pages/use.md` |
+| `/build/` | `src/content/pages/build.md` |
+| `/internals/` | `src/content/pages/internals.md`, and the sections after it in `src/pages/internals/index.astro` |
+| `/internals/<page>/` | `src/content/pages/internals/<page>.md` |
+
+A new file in `src/content/pages/internals/` becomes a page of its own. Its `order` sets the place in the submenu, and its `summary` is the text in the list of `/internals/`.
 
 ## Replace the hero image
 
