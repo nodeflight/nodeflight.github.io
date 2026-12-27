@@ -1,0 +1,181 @@
+---
+import { getCollection } from "astro:content";
+import { documentation, stateLabel } from "../lib/status";
+import { layouts, type Point } from "../lib/overview";
+
+const components = new Map((await getCollection("status")).map((entry) => [entry.id, entry]));
+
+function component(id: string) {
+  const entry = components.get(id);
+  if (!entry) throw new Error(`[content error]: Unknown component ${id} in overview diagram`);
+  return entry;
+}
+
+const isAvailable = (id: string) => component(id).data.state === "available";
+
+const radius = 9;
+
+/** Draws an orthogonal wire with rounded bends. */
+function wirePath(points: Point[]): string {
+  const commands = points.map(([x, y], index) => {
+    const previous = points[index - 1];
+    const next = points[index + 1];
+    if (!previous) return `M${x} ${y}`;
+    if (!next) return `L${x} ${y}`;
+    const towards = ([px, py]: Point) =>
+      `${x + Math.sign(px - x) * radius} ${y + Math.sign(py - y) * radius}`;
+    return `L${towards(previous)}Q${x} ${y} ${towards(next)}`;
+  });
+  return commands.join("");
+}
+---
+
+{
+  layouts.map(({ name, width, height, wires, boxes, labels }) => (
+    <svg
+      class={`overview ${name}`}
+      viewBox={`-2 -2 ${width + 4} ${height + 4}`}
+      role="group"
+      aria-label="Diagram of the parts of NodeFlight and their connections"
+    >
+      <defs>
+        <marker id={`arrow-${name}`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto">
+          <path class="arrow" d="M0 0L10 5L0 10Z" />
+        </marker>
+      </defs>
+      {wires.map(({ points, end, parts }) => (
+        <>
+          <path
+            class:list={["wire", { unfinished: !parts.every(isAvailable) }]}
+            d={wirePath(points)}
+            marker-end={end === "arrow" ? `url(#arrow-${name})` : undefined}
+          />
+          {end === "junction" && <circle class="arrow" cx={points.at(-1)![0]} cy={points.at(-1)![1]} r="4.5" />}
+        </>
+      ))}
+      {labels.map(({ x, y, text }) => (
+        <text class="label" x={x} y={y}>{text}</text>
+      ))}
+      {boxes.map((box) => {
+        const { x, y, w, h } = box;
+        const cx = x + w / 2;
+        const cy = y + h / 2;
+        if (box.kind === "component") {
+          const entry = component(box.id);
+          const { state, source } = entry.data;
+          return (
+            <a href={documentation(entry)} class:list={["component", { unfinished: state !== "available" }]}>
+              <rect x={x} y={y} width={w} height={h} rx="10" />
+              <text class="title" x={cx} y={cy - 4}>{entry.data.name}</text>
+              <text class="detail" x={cx} y={cy + 15}>{source?.repository.id}</text>
+              {state !== "available" && (
+                <>
+                  <rect class="tag" x={cx - 52} y={y - 9} width="104" height="18" rx="9" />
+                  <text class="tag-text" x={cx} y={y + 4}>{stateLabel[state]}</text>
+                </>
+              )}
+            </a>
+          );
+        }
+        const top = cy - (box.lines.length * 17) / 2 + 5;
+        return (
+          <g class={box.kind}>
+            <rect x={x} y={y} width={w} height={h} rx="10" />
+            <text class="title" x={cx} y={top}>{box.title}</text>
+            {box.lines.map((line, index) => (
+              <text class="detail" x={cx} y={top + 19 + index * 17}>{line}</text>
+            ))}
+          </g>
+        );
+      })}
+    </svg>
+  ))
+}
+
+<style>
+  .overview {
+    width: 100%;
+    height: auto;
+    font-family: "B612", system-ui, sans-serif;
+  }
+  .wide {
+    display: none;
+    margin: 0;
+  }
+  .narrow {
+    display: block;
+    max-width: 30rem;
+    margin-inline: auto;
+  }
+  @media (min-width: 64rem) {
+    .wide {
+      display: block;
+    }
+    .narrow {
+      display: none;
+    }
+  }
+  text {
+    fill: var(--ink);
+    text-anchor: middle;
+  }
+  .title {
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .detail {
+    fill: var(--muted);
+    font-family: var(--mono);
+    font-size: 11.5px;
+  }
+  .label {
+    fill: var(--muted);
+    font-size: 12px;
+  }
+  .wire {
+    fill: none;
+    stroke: var(--wire);
+    stroke-width: 2.5;
+  }
+  .wire.unfinished {
+    stroke-dasharray: 6 5;
+  }
+  .arrow {
+    fill: var(--wire);
+  }
+  .component rect {
+    fill: var(--surface);
+    stroke: var(--wire);
+    stroke-width: 2;
+  }
+  .component.unfinished > rect:first-child {
+    stroke-dasharray: 6 5;
+  }
+  .component:hover > rect:first-child {
+    stroke: var(--accent-deep);
+    stroke-width: 3;
+  }
+  .component .title {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+  .component .tag {
+    fill: var(--bg);
+    stroke: var(--link);
+    stroke-width: 1.5;
+  }
+  .tag-text {
+    fill: var(--link);
+    font-size: 11px;
+  }
+  .files rect {
+    fill: var(--raised);
+  }
+  .device rect {
+    fill: var(--node);
+  }
+  .device text {
+    fill: var(--node-ink);
+  }
+</style>
