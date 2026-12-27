@@ -46,3 +46,16 @@ A new file in `src/content/pages/internals/` becomes a page of its own. Its `ord
 2. Update `alt` and `caption` under `hero` in `src/content/pages/home.md`.
 
 On a phone, the front page shows a crop of the image. `.window img` in `src/pages/index.astro` sets it.
+
+## Refresh the images of the editor guide
+
+`tools/guide-images.py` performs the steps of `src/content/pages/build.md` in `nfgui`, on a headless X server of its own, and writes the images of both themes. It compares the saved project with the result that the guide promises, and replaces no image when they differ. A run takes about two and a half minutes.
+
+Requires Python 3.9 or later, Xvfb, xdotool, ImageMagick, and `nfgui` and `nfutil` built from a checkout of [nodeflight-tools](https://github.com/nodeflight/nodeflight-tools), here in `$tools`:
+
+```sh
+tools/guide-images.py $tools/target/release/nfgui $tools/target/release/nfutil \
+    $tools/tests/fixtures/examples src/assets/guide
+```
+
+When the editor changes, adapt the positions in `perform` of the script, and the text of the guide with them.
