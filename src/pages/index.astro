@@ -1,0 +1,259 @@
+---
+import { Image } from "astro:assets";
+import { getCollection, getEntries, getEntry, render } from "astro:content";
+import Chain from "../components/Chain.astro";
+import Illustration from "../components/Illustration.astro";
+import StateBadge from "../components/StateBadge.astro";
+import logo from "../assets/logo.svg";
+import Base from "../layouts/Base.astro";
+
+const home = await getEntry("home", "home");
+if (!home) throw new Error("[content error]: Missing page home");
+const { title, description, tagline, notice, hero, chain } = home.data;
+const { Content } = await render(home);
+
+const useCases = (await getCollection("useCases")).sort((a, b) => a.data.order - b.data.order);
+const cards = await Promise.all(
+  useCases.map(async ({ id, data }) => ({
+    id,
+    ...data,
+    parts: await getEntries(data.components),
+  })),
+);
+---
+
+<Base title={title} description={description}>
+  <div class="canvas">
+    <div class="container hero">
+      <div class="intro">
+        <img class="logo" src={logo.src} width="112" height="112" alt="" />
+        <h1>NodeFlight</h1>
+        <p class="tagline">{tagline}</p>
+        <p class="notice">{notice}</p>
+      </div>
+      <figure>
+        <div class="window">
+          <Image
+            src={hero.image}
+            alt={hero.alt}
+            widths={[720, 1080, 1440, 2160]}
+            sizes="(min-width: 64rem) 45rem, 170vw"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </div>
+        <figcaption>{hero.caption}</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <section class="container" aria-labelledby="start">
+    <div class="entry">
+      <h2 id="start">Choose where to start</h2>
+      <div class="fan" aria-hidden="true"><span></span><span></span><span></span></div>
+    </div>
+    <ul class="cards">
+      {
+        cards.map(({ id, card, illustration, parts }) => (
+          <li>
+            <Illustration name={illustration} />
+            <h3>
+              <a href={`/${id}/`}>{card.title}</a>
+            </h3>
+            <p>{card.text}</p>
+            <dl>
+              {parts.map(({ data }) => (
+                <div>
+                  <dt>{data.name}</dt>
+                  <dd>
+                    <StateBadge state={data.state} />
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="container" aria-labelledby="chain">
+    <h2 id="chain">From diagram to device</h2>
+    <Chain {...chain} />
+    <div class="closing">
+      <Content />
+      <p><a href="/overview/">See how all parts connect</a></p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    display: grid;
+    gap: 2.5rem 3.5rem;
+    align-items: center;
+    padding-block: clamp(1.5rem, 4vw, 3.5rem) 3rem;
+  }
+  h1 {
+    margin-top: 1.25rem;
+    font-size: clamp(2.5rem, 1.7rem + 3.2vw, 4rem);
+  }
+  .tagline {
+    max-width: 26rem;
+    margin: 1rem 0 0;
+    font-size: clamp(1.2rem, 1.1rem + 0.5vw, 1.45rem);
+    line-height: 1.45;
+  }
+  .notice {
+    max-width: 26rem;
+    margin: 1.5rem 0 0;
+    padding-left: 1rem;
+    border-left: 5px solid var(--accent-deep);
+  }
+  .window {
+    overflow: hidden;
+    border: 1.5px solid var(--wire);
+    border-radius: var(--radius);
+    background: #f6f6f8;
+  }
+  .window img {
+    display: block;
+    width: 100%;
+  }
+  /* On a phone, the frame shows the canvas of the editor and leaves out its side panels. */
+  @media (max-width: 47.99rem) {
+    .window {
+      aspect-ratio: 4 / 3;
+    }
+    .window img {
+      width: 170%;
+      max-width: none;
+      margin-left: -30%;
+    }
+  }
+  @media (min-width: 64rem) {
+    .hero {
+      grid-template-columns: 22rem minmax(0, 1fr);
+    }
+  }
+
+  .cards {
+    display: grid;
+    gap: 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .cards li {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+    border: 2px solid var(--wire);
+    border-radius: 18px;
+    background: var(--surface);
+  }
+  .cards li:hover {
+    border-color: var(--accent-deep);
+  }
+  .cards h3 {
+    margin: 1.25rem 0 0.5rem;
+    font-size: 1.3rem;
+  }
+  .cards h3 a {
+    color: var(--ink);
+  }
+  .cards h3 a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 16px;
+  }
+  .cards h3 a:focus-visible {
+    outline: none;
+  }
+  .cards h3 a:focus-visible::after {
+    outline: 3px solid var(--accent-deep);
+    outline-offset: 4px;
+  }
+  dl {
+    margin: auto 0 0;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--line);
+  }
+  dl div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 1rem;
+    font-size: 0.9rem;
+  }
+  dd {
+    margin: 0;
+  }
+
+  .entry {
+    padding-top: 3rem;
+  }
+  .entry h2 {
+    margin-top: 0;
+  }
+  .fan {
+    display: none;
+  }
+  @media (min-width: 56rem) {
+    .cards,
+    .fan {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+    /* A wire from the canvas that splits into one input port per card */
+    .entry {
+      --stroke: 6px;
+      position: relative;
+    }
+    .entry::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 calc(50% - var(--stroke) / 2);
+      width: var(--stroke);
+      background: var(--wire);
+    }
+    .fan {
+      display: grid;
+      height: 4rem;
+    }
+    .fan span {
+      position: relative;
+    }
+    .fan span:nth-child(odd)::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 calc(50% - var(--stroke) / 2);
+      width: calc(100% + 1.5rem);
+      border: solid var(--wire);
+      border-width: var(--stroke) 0 0 var(--stroke);
+      border-top-left-radius: 20px;
+    }
+    .fan span:nth-child(3)::before {
+      inset: 0 calc(50% - var(--stroke) / 2) 0 auto;
+      border-width: var(--stroke) var(--stroke) 0 0;
+      border-radius: 0 20px 0 0;
+    }
+    .fan span::after {
+      content: "";
+      position: absolute;
+      z-index: 1;
+      bottom: -9px;
+      left: calc(50% - 19px);
+      width: 38px;
+      height: 18px;
+      border-radius: 5px;
+      background: var(--port);
+    }
+  }
+  .closing {
+    max-width: 46rem;
+    margin-top: 2rem;
+  }
+</style>

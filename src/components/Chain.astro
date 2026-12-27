@@ -1,0 +1,131 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+type Props = CollectionEntry<"home">["data"]["chain"];
+const { diagram, netlist, device } = Astro.props;
+
+// Lines of the compiled example bench-lib in nodeflight-tools
+const lines = [
+  "mod lp/err sub_f fast gen/add.out lp/int.out",
+  "mod lp/rate mul_f fast lp/err.out @lp/gain",
+  "mod lp/int int_f fast lp/rate.out",
+];
+---
+
+<ol class="chain">
+  <li>
+    <svg viewBox="0 0 240 120" aria-hidden="true">
+      <path class="wire" d="M10 44H230M206 44V88Q206 98 196 98H46Q36 98 36 88V56"></path>
+      <circle class="block" cx="36" cy="44" r="12"></circle>
+      <path class="block" d="M76 20L118 44L76 68Z"></path>
+      <rect class="node" x="142" y="20" width="48" height="48" rx="9"></rect>
+      <path class="integral" d="M172 32C164 28 166 60 160 56"></path>
+      <circle class="dot" cx="206" cy="44" r="5"></circle>
+    </svg>
+    <h3>Diagram</h3>
+    <p>{diagram}</p>
+  </li>
+  <li>
+    <pre aria-label="Part of a netlist" tabindex="0"><code>{lines.join("\n")}</code></pre>
+    <h3>Netlist</h3>
+    <p>{netlist}</p>
+  </li>
+  <li>
+    <svg viewBox="0 0 240 120" aria-hidden="true">
+      {
+        [20, 44, 68, 92].map((y) => (
+          <path class="wire" d={`M58 ${y + 4}H182`} />
+        ))
+      }
+      <rect class="node" x="72" y="8" width="96" height="104" rx="12"></rect>
+      <path class="trace" d="M88 78C98 78 98 38 110 38S122 56 130 53S142 49 152 49"></path>
+    </svg>
+    <h3>Device</h3>
+    <p>{device}</p>
+  </li>
+</ol>
+
+<style>
+  .chain {
+    display: grid;
+    gap: 2.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    position: relative;
+    min-width: 0;
+  }
+  svg,
+  pre {
+    display: block;
+    width: 100%;
+    height: 9rem;
+    margin: 0;
+    padding: 1rem;
+    border: 2px solid var(--wire);
+    border-radius: 14px;
+    background: var(--surface);
+  }
+  pre {
+    display: flex;
+    align-items: center;
+    overflow-x: auto;
+    padding: 0.75rem;
+    font: 0.68rem/2.2 var(--mono);
+  }
+  h3 {
+    margin: 1rem 0 0.35rem;
+    font-size: 1.15rem;
+  }
+  p {
+    margin: 0;
+  }
+  li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 2rem;
+    bottom: -2.1rem;
+    width: 6px;
+    height: 1.7rem;
+    background: var(--wire);
+  }
+  @media (min-width: 56rem) {
+    .chain {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 3rem;
+    }
+    li:not(:last-child)::after {
+      left: 100%;
+      top: calc(4.5rem - 3px);
+      bottom: auto;
+      width: 3rem;
+      height: 6px;
+    }
+  }
+  .wire {
+    fill: none;
+    stroke: var(--wire);
+    stroke-width: 5;
+  }
+  .block {
+    fill: var(--surface);
+    stroke: var(--wire);
+    stroke-width: 5;
+    stroke-linejoin: round;
+  }
+  .node {
+    fill: var(--node);
+  }
+  .dot {
+    fill: var(--wire);
+  }
+  .integral,
+  .trace {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 5;
+    stroke-linecap: round;
+  }
+</style>
