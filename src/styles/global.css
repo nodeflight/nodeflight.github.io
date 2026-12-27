@@ -148,6 +148,19 @@ td {
 .prose td:first-child > code {
   white-space: nowrap;
 }
+.prose > .notice {
+  margin-bottom: 2.5rem;
+  padding: 1rem 1.25rem;
+  border-left: 5px solid var(--accent-deep);
+  border-radius: 0 10px 10px 0;
+  background: var(--surface);
+}
+.prose > .notice > * {
+  margin: 0;
+}
+.prose > .notice + h2 {
+  margin-top: 0;
+}
 .prose > h2:first-child {
   margin-top: 0;
 }

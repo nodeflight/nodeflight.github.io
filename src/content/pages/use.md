@@ -10,6 +10,12 @@ card:
 components: [nfdevice, quadcopter]
 ---
 
+<div class="notice" role="note">
+
+**NodeFlight is under development. There is no working deployment for end users yet.** The steps on this page are for development boards and for people who follow the project. There is no finished system to install on a drone or any other target.
+
+</div>
+
 ## What you need
 
 - **A project for your board.** The hardware file of a project assigns the pins of one board, so another board needs another hardware file. The [example projects](https://github.com/nodeflight/nodeflight-tools/blob/main/tests/fixtures/examples/README.md) are for development boards. To make a system of your own, see [Build a control system](/build/).
