@@ -69,7 +69,7 @@ Each `mod` line creates one block on the device. The lines are in the order in w
 
 ## From project to device
 
-Today, you write a project as text files and use command-line programs. You build the programs and the firmware from source. These steps follow the documentation of the repositories. They are an outline, not a tested tutorial.
+Today, you edit a project as text files, or its graphs in the graphical editor, and build and deploy it with command-line programs. You build the programs and the firmware from source. These steps follow the documentation of the repositories. They are an outline, not a tested tutorial.
 
 1. Build the firmware for a supported board and flash it. See [compilation and installation](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/install.md).
 2. Build the [host programs](https://github.com/nodeflight/nodeflight-tools/blob/main/README.md).
@@ -86,11 +86,11 @@ The [firmware documentation](https://github.com/nodeflight/nodeflight-fw/blob/ma
 
 Any text editor works. The [extension for VS Code](https://github.com/nodeflight/nodeflight-vscode/blob/main/README.md) adds highlighting, build tasks, and the errors, hints and completion of the language server [`nflsp`](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/nflsp.md). Other editors with a client for the Language Server Protocol can use `nflsp` directly.
 
-The graphical editor [`nfgui`](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/nfgui.md) is in development. It opens a project, shows its graphs and problems, moves blocks, and saves the result to the text files. It cannot add blocks, draw wires, edit values, build or deploy yet.
+The graphical editor [`nfgui`](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/nfgui.md) is in development. It opens a project, adds blocks from a catalog, connects them with wires, lists problems, and saves to the text files. It cannot edit the values or the schedule of a block, build or deploy yet.
 
 ## Without a board
 
-A [simulation](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/simulation.md) runs the modules of the firmware as a program on your computer, in simulated time. It takes a netlist and recorded or generated inputs, and writes the outputs to files.
+A [simulation](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/simulation.md) runs the modules of the firmware as a program on your computer, in simulated time. It takes a netlist and recorded or generated inputs, and writes the outputs to files. [`nfutil record`](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/nfutil.md#record) converts these files from and to CSV, and also the recordings of a device.
 
 ## Questions
 

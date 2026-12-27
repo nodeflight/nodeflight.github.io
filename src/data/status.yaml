@@ -38,7 +38,7 @@ nfbuild:
 
 nfutil:
   name: nfutil
-  summary: Checks, formats, compares, edits and draws project files.
+  summary: Checks, formats, compares, edits and draws project files. Converts recordings from and to CSV.
   state: available
   source: { repository: nodeflight-tools, path: docs/nfutil.md }
 
@@ -62,7 +62,7 @@ nfmcp:
 
 nfgui:
   name: Graphical editor
-  summary: Shows the graphs of a project and moves their blocks. It cannot add blocks or draw wires yet.
+  summary: Draws the graphs of a project, with blocks from a catalog. It cannot edit values, build or deploy yet.
   state: in development
   source: { repository: nodeflight-tools, path: docs/nfgui.md }
 
