@@ -67,6 +67,8 @@ A module can hold back an output that can hurt, such as a motor, until it gets a
 
 Arming has passed unit tests only. It has not been tried on a board or with a motor, and is no guarantee of safety. The section [Arming](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/configuration.md#arming) describes the modules and the sequence of the switches.
 
+The host tools know permits as a [type of their own](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/formats/descriptions.md#type-arming). They reject a wire from another type to an arming input and name the module that belongs between them. They warn about modules that issue permits without the sequence, such as `arming_always`.
+
 ## Build and test the firmware
 
 The build uses the Lead Build System and ninja. `configure.sh` downloads the Arm toolchain. [Compilation and installation](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/install.md) lists the required programs, the targets, the deployments and the unit tests.

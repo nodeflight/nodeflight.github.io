@@ -243,7 +243,7 @@ The command repeats the two warnings and writes its output to the directory `bui
 ## Next steps
 
 - Draw a filter of your own: **New graph** in the panel Project adds an empty graph, which you can then use as a block from the catalog.
-- Copy blocks with `Ctrl+C` and `Ctrl+V`, and turn a selection into a graph of its own with **Create subsystem** in the context menu.
+- Copy blocks with `Ctrl+C` and `Ctrl+V`, or move them with `Ctrl+X` and `Ctrl+V`, and turn a selection into a graph of its own with **Create subsystem** in the context menu.
 - Share graphs between projects. A [library](https://github.com/nodeflight/nodeflight-tools/tree/main/tests/fixtures/examples/nf-wave) holds graphs, such as a filter, and a project that uses it has them in its catalog.
 - Look up every key and action in the [reference of the editor](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/nfgui.md).
 - Read [Under the hood](/internals/) for the files of a project, the firmware and the other tools.
