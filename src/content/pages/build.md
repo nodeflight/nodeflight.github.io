@@ -86,7 +86,7 @@ The [firmware documentation](https://github.com/nodeflight/nodeflight-fw/blob/ma
 
 Any text editor works. The [extension for VS Code](https://github.com/nodeflight/nodeflight-vscode/blob/main/README.md) adds highlighting, build tasks, and the errors, hints and completion of the language server [`nflsp`](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/nflsp.md). Other editors with a client for the Language Server Protocol can use `nflsp` directly.
 
-A graphical editor is in development. On `main`, it opens a window with an empty graph.
+The graphical editor [`nfgui`](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/nfgui.md) is in development. It opens a project, shows its graphs and problems, moves blocks, and saves the result to the text files. It cannot add blocks, draw wires, edit values, build or deploy yet.
 
 ## Without a board
 

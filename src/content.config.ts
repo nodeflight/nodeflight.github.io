@@ -41,7 +41,7 @@ const home = defineCollection({
       ...page,
       tagline: z.string(),
       notice: z.string(),
-      hero: z.strictObject({ image: image(), alt: z.string(), caption: z.string() }),
+      hero: z.strictObject({ light: image(), dark: image(), alt: z.string(), caption: z.string() }),
       chain: z.strictObject({
         diagram: z.string(),
         netlist: z.string(),

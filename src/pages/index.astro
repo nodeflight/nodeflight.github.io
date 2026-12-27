@@ -33,14 +33,20 @@ const cards = await Promise.all(
       </div>
       <figure>
         <div class="window">
-          <Image
-            src={hero.image}
-            alt={hero.alt}
-            widths={[720, 1080, 1440, 2160]}
-            sizes="(min-width: 64rem) 45rem, 170vw"
-            loading="eager"
-            fetchpriority="high"
-          />
+          {/* Lazy loading keeps the browser from fetching the image of the other theme. */}
+          {
+            (["light", "dark"] as const).map((theme) => (
+              <Image
+                class={theme}
+                src={hero[theme]}
+                alt={hero.alt}
+                widths={[720, 1080, 1440, 2160]}
+                sizes="(min-width: 64rem) 45rem, 116vw"
+                loading="lazy"
+                fetchpriority="high"
+              />
+            ))
+          }
         </div>
         <figcaption>{hero.caption}</figcaption>
       </figure>
@@ -114,21 +120,35 @@ const cards = await Promise.all(
     overflow: hidden;
     border: 1.5px solid var(--wire);
     border-radius: var(--radius);
-    background: #f6f6f8;
+    background: light-dark(#f8f8f8, #1b1b1b);
   }
   .window img {
     display: block;
     width: 100%;
   }
-  /* On a phone, the frame shows the canvas of the editor and leaves out its side panels. */
+  :global(:root[data-theme="light"]) .dark,
+  :global(:root[data-theme="dark"]) .light {
+    display: none;
+  }
+  @media (prefers-color-scheme: light) {
+    :global(:root:not([data-theme])) .dark {
+      display: none;
+    }
+  }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme])) .light {
+      display: none;
+    }
+  }
+  /* On a phone, the frame shows the diagram in the editor and leaves out its panels. */
   @media (max-width: 47.99rem) {
     .window {
-      aspect-ratio: 4 / 3;
+      aspect-ratio: 2;
     }
     .window img {
-      width: 170%;
+      width: 116%;
       max-width: none;
-      margin-left: -30%;
+      margin: -6% 0 0 -16%;
     }
   }
   @media (min-width: 64rem) {

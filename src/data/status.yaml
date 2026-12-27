@@ -62,9 +62,9 @@ nfmcp:
 
 nfgui:
   name: Graphical editor
-  summary: Draws and edits graphs. On main, it opens a window with an empty graph.
+  summary: Shows the graphs of a project and moves their blocks. It cannot add blocks or draw wires yet.
   state: in development
-  source: { repository: nodeflight-tools, path: README.md }
+  source: { repository: nodeflight-tools, path: docs/nfgui.md }
 
 nfsim:
   name: nfsim

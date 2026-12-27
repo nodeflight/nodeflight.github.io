@@ -27,7 +27,7 @@ The cards, the status table and the overview diagram read `status.yaml`. Only co
 
 ## Replace the hero image
 
-1. Replace `src/assets/editor-hero.png`. The build creates the smaller sizes. An image of 2880 × 1800 pixels matches the current frame.
+1. Replace `src/assets/editor-hero-light.png` and `src/assets/editor-hero-dark.png`, one for each theme, with the same view. The build creates the smaller sizes. Images of 2880 × 1800 pixels match the current frame.
 2. Update `alt` and `caption` under `hero` in `src/content/pages/home.md`.
 
 On a phone, the front page shows a crop of the image. `.window img` in `src/pages/index.astro` sets it.
