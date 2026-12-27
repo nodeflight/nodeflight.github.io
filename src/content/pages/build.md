@@ -1,7 +1,7 @@
 ---
 title: Build a control system
-description: How NodeFlight turns a node diagram into a running control system, with an example from graph to netlist and the tools that exist today.
-lead: Describe a control system as blocks and wires. NodeFlight compiles the diagram and runs it on a microcontroller, without firmware code of your own.
+description: Learn the graphical editor of NodeFlight step by step. Change a low-pass filter, add blocks, draw wires, solve a problem and save the diagram.
+lead: Draw a control system as blocks and wires. These steps take you from the first start of the editor to a changed diagram that is ready for a board.
 illustration: control loop
 order: 2
 card:
@@ -12,88 +12,236 @@ components: [nfbuild, nfgui]
 
 ## Concepts
 
-**Block.** One operation: an addition, an integration, a sensor, an output. The firmware provides the block types, called modules.
+**Block.** One operation: an addition, an integration, a sensor, an output.
 
-**Graph.** Blocks and the wires between them. A graph can contain other graphs, so a filter that you draw once serves many projects.
+**Wire.** Carries the output of one block to the input of another.
 
-**Schedule.** A set of blocks that run together at one rate, such as 1000 Hz, with a priority. The compiler sorts the blocks of a schedule, so that a block runs after the ones it reads from.
+**Graph.** A diagram of blocks and wires. A graph can also be a block in another graph.
 
-**Feedback.** A loop needs one value from the run before. The compiler finds the loop and places that delay.
+**Schedule.** A set of blocks that run together at one rate, such as 1000 times per second.
 
-**Param.** A number that you tune, with a default and a range. It changes on the running device.
+**Feedback.** A wire that leads back to an earlier block. It carries the value of the previous run.
 
-**Quantity.** A wire carries a physical quantity, such as an angle or an angle per time. The compiler rejects a wire between two quantities that do not agree.
+**Param.** A number that you tune, such as a gain. You can change it while the system runs.
 
-## Example: a low-pass filter
+## What you make
 
-A first-order low-pass filter is a small control loop. It compares the input with the output, multiplies the difference by a gain, and integrates the result.
+The starting point is an example with a 1 Hz sine wave and a low-pass filter. You make the filter faster, multiply its output by a gain, and write the result to the log. The blocks `scale` and `result` are new.
 
-<figure class="wide">
-<div class="scroll" role="group" aria-label="Diagram of the low-pass filter" tabindex="0">
+<figure class="shot">
+<div role="group" aria-label="Screenshot of the finished diagram" tabindex="0">
 
-![Block diagram: the input goes through the blocks err, rate and int to the output. A feedback wire leads from the output of int back to err.](../../assets/lowpass1.svg)
+![Finished diagram. The block gen feeds the filter blocks lp_err, lp_rate and lp. The output of lp goes to filt, back to lp_err, and through the new block scale to the new block result.](../../assets/guide/diagram-light.png)
+![Finished diagram. The block gen feeds the filter blocks lp_err, lp_rate and lp. The output of lp goes to filt, back to lp_err, and through the new block scale to the new block result.](../../assets/guide/diagram-dark.png)
 
 </div>
-<figcaption>
-
-Drawn by `nfutil render` from [lowpass1.nfgraph](https://github.com/nodeflight/nodeflight-tools/blob/main/tests/fixtures/examples/nf-wave/lowpass1.nfgraph). The badge z<sup>-1</sup> marks the delay of the feedback.
-
-</figcaption>
 </figure>
 
-A graph is a text file. This is the block `rate`, with its position in the drawing, its schedule and its two inputs:
+You need a computer, but no board until the last section. The editor, `nfgui`, is in development. It edits diagrams. Other programs compile them and write them to a board.
 
-```kdl
-block rate module=mul_f {
-    at 260 50
-    arg schedule=loop
-    input in_1 from="err.out"
-    input in_2 param=gain
-}
+## 1. Get the editor
+
+There are no downloads yet, so you build the editor from source. Install Git and [Rust](https://rust-lang.org/tools/install/) 1.95 or later, then run:
+
+```sh
+git clone --recurse-submodules https://github.com/nodeflight/nodeflight-tools
+cd nodeflight-tools
+cargo build --release -p nfgui -p nfbuild
 ```
 
-The project [bench-lib](https://github.com/nodeflight/nodeflight-tools/blob/main/tests/fixtures/examples/bench-lib/system.nfgraph) uses the filter under the name `lp`, at 1000 Hz. `nfbuild` compiles the project to a [netlist](https://github.com/nodeflight/nodeflight-tools/blob/main/tests/fixtures/examples/bench-lib/build/bench_lib.nfnet). This part is the filter:
+The first build takes several minutes. It creates the programs `nfgui` and `nfbuild` in `target/release`.
 
-```text
-#@ origin nf-wave/lowpass1.nfgraph block=err instance=lp
-#@ feedback in_2 lp/int.out
-#@ rate in_1 gen/add.out slow 100 fast 1000
-mod lp/err sub_f fast gen/add.out lp/int.out
-#@ origin nf-wave/lowpass1.nfgraph block=rate instance=lp
-mod lp/rate mul_f fast lp/err.out @lp/gain
-#@ origin nf-wave/lowpass1.nfgraph block=int instance=lp
-mod lp/int int_f fast lp/rate.out
+## 2. Open the project
+
+The editor cannot create a project yet, so start from a copy of the example `bench`:
+
+```sh
+cp -r tests/fixtures/examples/bench ../bench
+target/release/nfgui ../bench/bench.nfproj
 ```
 
-Each `mod` line creates one block on the device. The lines are in the order in which the blocks run. `@lp/gain` is the param, which you can change while the filter runs.
+Click the block `lp`. The window has these parts:
 
-## From project to device
+<figure class="shot">
+<div role="group" aria-label="Screenshot of the window" tabindex="0">
 
-Today, you edit a project as text files, or its graphs and values in the graphical editor, and build and deploy it with command-line programs. You build the programs and the firmware from source. These steps follow the documentation of the repositories. They are an outline, not a tested tutorial.
+![Window of the editor. Panel Project on the left, the diagram in the middle with the block lp selected, panel Problems below it, and panel Inspector on the right with the fields of lp.](../../assets/guide/window-light.png)
+![Window of the editor. Panel Project on the left, the diagram in the middle with the block lp selected, panel Problems below it, and panel Inspector on the right with the fields of lp.](../../assets/guide/window-dark.png)
 
-1. Build the firmware for a supported board and flash it. See [compilation and installation](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/install.md).
-2. Build the [host programs](https://github.com/nodeflight/nodeflight-tools/blob/main/README.md).
-3. Create a project. The [example projects](https://github.com/nodeflight/nodeflight-tools/blob/main/tests/fixtures/examples/README.md) show the files.
-4. Import the catalog of the board with `nfutil catalog import`. The catalog lists the modules, pins and peripherals of the firmware.
-5. Check the project with [`nfutil check`](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/nfutil.md#check).
-6. Compile it with [`nfbuild`](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/nfbuild.md).
-7. Write it to the SD card of the device with [`nfdevice deploy`](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/nfdevice.md#deploy). The command restarts the device and compares what it runs with the build.
-8. Read the log with `nfdevice log`, and tune with `nfdevice vars set`. `nfdevice pull` copies the tuned values back into the project.
+</div>
+</figure>
 
-The [firmware documentation](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/index.md) lists the boards and how far each one is supported.
+- **Project**, on the left, lists the graphs of the project.
+- **Catalog**, a tab behind Project, has the blocks that you can add.
+- **The graph**, in the middle, is the diagram.
+- **Inspector**, on the right, shows the fields of the selected block. With nothing selected, it shows those of the graph.
+- **Problems**, at the bottom, lists what the compiler finds. It checks the project after each change.
 
-## Editing
+To choose a light or a dark window, open the menu in the top left corner and select **Theme**.
 
-Any text editor works. The [extension for VS Code](https://github.com/nodeflight/nodeflight-vscode/blob/main/README.md) adds highlighting, build tasks, and the errors, hints and completion of the language server [`nflsp`](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/nflsp.md). Other editors with a client for the Language Server Protocol can use `nflsp` directly.
+## 3. Read the diagram
 
-The graphical editor [`nfgui`](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/nfgui.md) is in development. It opens a project, adds blocks from a catalog, connects them with wires, lists problems, and saves to the text files. Its inspector shows the fields of the selected block: name, arguments, inputs, and params with their unit and range. It also edits the schedules of a graph and the values of the project. Every change can be undone. The editor cannot build or deploy yet.
+Move around in the graph:
 
-## Without a board
+- To zoom, hold `Ctrl` and turn the mouse wheel.
+- To move the view, drag with the middle mouse button, or hold `Space` and drag.
+- To see everything again, press `Home` with the pointer over the graph.
 
-A [simulation](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/simulation.md) runs the modules of the firmware as a program on your computer, in simulated time. It takes a netlist and recorded or generated inputs, and writes the outputs to files. [`nfutil record`](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/nfutil.md#record) converts these files from and to CSV, and also the recordings of a device.
+Zoom in on the filter, on the right of the graph:
 
-A [scenario](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/formats/nfscen.md) describes a test in simulated time: the inputs of a graph, the signals to record, and limits on them. `nfutil check` checks a scenario file. The program that runs scenarios, `nfsim`, is not available yet.
+<figure class="shot">
+<div role="group" aria-label="Screenshot of the filter" tabindex="0">
 
-## Questions
+![The filter in the graph. Solid blue bars mark blocks of the schedule fast at 1000 Hz, dashed orange bars those of slow at 100 Hz. A wire leads from the output of lp back to lp_err, with a badge for the value of the previous run at its end.](../../assets/guide/read-light.png)
+![The filter in the graph. Solid blue bars mark blocks of the schedule fast at 1000 Hz, dashed orange bars those of slow at 100 Hz. A wire leads from the output of lp back to lp_err, with a badge for the value of the previous run at its end.](../../assets/guide/read-dark.png)
 
-Ask in the [issues of nodeflight-tools](https://github.com/nodeflight/nodeflight-tools/issues).
+</div>
+</figure>
+
+- Signals go from left to right. `gen` gives the sine wave. The blocks `filt` and `sine` write values to the log.
+- `lp_err`, `lp_rate` and `lp` are the filter. They subtract the output from the input, multiply the difference by a gain, and integrate the result.
+- The bar at the top of a block shows its schedule. The filter runs on `fast`, 1000 times per second. The sine and the log run on `slow`, 100 times per second.
+- The badge z<sup>-1</sup> marks the feedback. `lp_err` reads the value that `lp` had in the previous run.
+- A diamond marks a wire between two schedules.
+
+## 4. Change a value
+
+The gain of the filter is a param. A higher gain makes the filter follow its input faster.
+
+1. Click the block `lp_rate`. The inspector shows that its input `in_2` takes the param `lp_gain`.
+2. Click an empty place in the graph. The inspector now shows the graph, with its params.
+3. Drag the left edge of the inspector until you can read the names of the params.
+4. Click `lp_gain` to open it.
+5. In the field **Value**, replace `10.0` with `20.0` and press `Enter`.
+
+<figure class="shot narrow">
+<div>
+
+![Params in the inspector. The param lp_gain is open, with the default 10.0, the range 0.0 to 500.0 and the value 20.0.](../../assets/guide/gain-light.png)
+![Params in the inspector. The param lp_gain is open, with the default 10.0, the range 0.0 to 500.0 and the value 20.0.](../../assets/guide/gain-dark.png)
+
+</div>
+</figure>
+
+The cut-off frequency of the filter goes from 1.6 Hz to 3.2 Hz, so more of the 1 Hz sine wave passes.
+
+Press `Ctrl+Z` to undo the change, and `Ctrl+Shift+Z` to redo it. Every edit can be undone, so you can experiment. Keep the value `20.0`, and click `lp_gain` again to close it.
+
+## 5. Add a block
+
+1. Move the view so that there is an empty place below the block `filt`, and to the right of it.
+2. Open the tab **Catalog** and type `mul` in the search field.
+3. Drag `mul_f` to the empty place.
+
+<figure class="shot">
+<div role="group" aria-label="Screenshot of the drag from the catalog" tabindex="0">
+
+![The catalog with the search text mul and one result, mul_f. A blue frame below the block filt shows where the new block goes.](../../assets/guide/catalog-light.png)
+![The catalog with the search text mul and one result, mul_f. A blue frame below the block filt shows where the new block goes.](../../assets/guide/catalog-dark.png)
+
+</div>
+</figure>
+
+The new block multiplies its two inputs. It is selected, so the inspector shows its fields:
+
+1. In the field **Name**, enter `scale`.
+2. For **schedule**, choose `fast`. The block then runs at the same rate as the filter that it reads from.
+
+<figure class="shot">
+<div role="group" aria-label="Screenshot of the new block" tabindex="0">
+
+![The block scale is selected in the graph. In the inspector, its schedule is fast, and the inputs in_1 and in_2 are marked as missing.](../../assets/guide/block-light.png)
+![The block scale is selected in the graph. In the inspector, its schedule is fast, and the inputs in_1 and in_2 are marked as missing.](../../assets/guide/block-dark.png)
+
+</div>
+</figure>
+
+An orange frame marks a field that still needs a value. Here, these are the two inputs.
+
+## 6. Draw a wire
+
+Drag from the port `out` of `lp` to the port `in_1` of `scale`. Circles mark the ports that accept the wire. A drop on any other port changes nothing.
+
+<figure class="shot">
+<div role="group" aria-label="Screenshot of the new wire" tabindex="0">
+
+![A blue wire goes from the output of lp to the input in_1 of scale. Circles mark in_1, in_2 and the input of filt.](../../assets/guide/wire-light.png)
+![A blue wire goes from the output of lp to the input in_1 of scale. Circles mark in_1, in_2 and the input of filt.](../../assets/guide/wire-dark.png)
+
+</div>
+</figure>
+
+An output can feed many inputs, but an input takes one wire. To remove a wire, click it and press `Delete`.
+
+## 7. Solve a problem
+
+The panel **Problems** has one error left: `Missing input in_2 of scale`.
+
+<figure class="shot">
+<div role="group" aria-label="Screenshot of the problem" tabindex="0">
+
+![The input in_2 of the block scale has no wire. The panel Problems shows the error: Missing input in_2 of scale.](../../assets/guide/problem-light.png)
+![The input in_2 of the block scale has no wire. The panel Problems shows the error: Missing input in_2 of scale.](../../assets/guide/problem-dark.png)
+
+</div>
+</figure>
+
+An input takes a wire or a param. With a param, you can tune the gain later:
+
+1. Click an empty place in the graph, then **Add param** in the inspector.
+2. In the field **Name** of the new param, enter `scale_gain`.
+3. In the field **Default**, enter `2.0`.
+4. Click the block `scale`. For **in_2**, choose `param scale_gain`.
+
+<figure class="shot narrow">
+<div>
+
+![Params in the inspector. The new param scale_gain is open, with the default 2.0 and the value 2.0.](../../assets/guide/param-light.png)
+![Params in the inspector. The new param scale_gain is open, with the default 2.0 and the value 2.0.](../../assets/guide/param-dark.png)
+
+</div>
+</figure>
+
+The error goes away, and the block shows `in_2 = scale_gain`.
+
+## 8. Log the result
+
+The block `print_f` writes a value to the log of the board.
+
+1. In the catalog, search for `print` and drag `print_f` to the right of `scale`.
+2. In the field **Name**, enter `result`.
+3. For **schedule**, choose `slow`.
+4. In the field **every**, enter `10`. The block then logs every tenth run, which is 10 lines per second.
+5. Drag a wire from the port `out` of `scale` to the port `in` of `result`.
+
+<figure class="shot">
+<div role="group" aria-label="Screenshot of the block result" tabindex="0">
+
+![The block result is connected to scale. In the inspector, its schedule is slow, every is 10, and the rate transition goes from fast at 1000 Hz to slow at 100 Hz.](../../assets/guide/result-light.png)
+![The block result is connected to scale. In the inspector, its schedule is slow, every is 10, and the rate transition goes from fast at 1000 Hz to slow at 100 Hz.](../../assets/guide/result-dark.png)
+
+</div>
+</figure>
+
+The status bar shows `0 errors, 2 warnings`. Each warning is about a log block that reads only 100 of the 1000 values per second. In such a log, a fast signal can look like a slow one. The sine wave of 1 Hz is slow enough, so you can leave the warnings.
+
+Press `Ctrl+S` to save. The diagram is complete.
+
+## Run it on a board
+
+The editor cannot build or deploy yet, so the next steps are on the command line. In the directory `nodeflight-tools`, compile the project:
+
+```sh
+rm -rf ../bench/build
+target/release/nfbuild ../bench/bench.nfproj --out ../bench/build
+```
+
+The command repeats the two warnings and writes its output to the directory `build` of the project. The example is made for the development board NUCLEO-F746ZG. To flash the board, deploy the project, read the log and tune `scale_gain` while it runs, continue with [Using NodeFlight](/use/).
+
+## Next steps
+
+- Copy blocks with `Ctrl+C` and `Ctrl+V`, and turn a selection into a graph of its own with **Create subsystem** in the context menu.
+- Share graphs between projects. A [library](https://github.com/nodeflight/nodeflight-tools/tree/main/tests/fixtures/examples/nf-wave) holds graphs, such as a filter, and a project that uses it has them in its catalog.
+- Look up every key and action in the [reference of the editor](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/nfgui.md).
+- Read [Under the hood](/internals/) for the files of a project, the firmware and the other tools.
+- Ask questions in the [issues of nodeflight-tools](https://github.com/nodeflight/nodeflight-tools/issues).

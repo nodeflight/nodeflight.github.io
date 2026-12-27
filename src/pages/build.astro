@@ -12,3 +12,45 @@ const { Content, headings } = await render(page);
   <Illustration slot="illustration" name={page.data.illustration} />
   <Content />
 </Page>
+
+<style is:global>
+  /* A screenshot in the Markdown has two images: light first, then dark. */
+  .shot {
+    margin-block: 1.5rem;
+  }
+  .shot.narrow {
+    max-width: 27rem;
+  }
+  .shot > div {
+    overflow-x: auto;
+    border: 1.5px solid var(--wire);
+    border-radius: var(--radius);
+    background: light-dark(#f8f8f8, #1b1b1b);
+  }
+  .shot p {
+    margin: 0;
+  }
+  .shot img {
+    display: block;
+    width: 100%;
+  }
+  /* Below this width, the texts in the images are too small to read. */
+  .shot:not(.narrow) img {
+    max-width: none;
+    min-width: 36rem;
+  }
+  :root[data-theme="light"] .shot img:last-of-type,
+  :root[data-theme="dark"] .shot img:first-of-type {
+    display: none;
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme]) .shot img:last-of-type {
+      display: none;
+    }
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) .shot img:first-of-type {
+      display: none;
+    }
+  }
+</style>
