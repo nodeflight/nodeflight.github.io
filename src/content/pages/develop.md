@@ -27,7 +27,7 @@ The firmware contains no application. At start, it reads a netlist and creates e
 
 ## Descriptions beside the code
 
-Each module has a description file next to its C file, with its arguments, outputs, quantities and documentation. The build generates the C declarations and the module reference from it. The same file goes into the catalog, where the compiler and the language server read it. This is the start of the description of `sub_f`, from [arithmetic.nfmod](https://github.com/nodeflight/nodeflight-fw/blob/main/src/module/math/arithmetic.nfmod):
+Each module has a description file next to its C file, with its arguments, outputs, quantities and documentation. The build generates the C declarations and the module reference from it. The same file goes into the catalog, where the compiler and the language server read it. This is the description of `sub_f`, from [arithmetic.nfmod](https://github.com/nodeflight/nodeflight-fw/blob/main/src/module/math/arithmetic.nfmod):
 
 ```kdl
 module sub_f {
@@ -38,6 +38,13 @@ module sub_f {
     arg in_1 kind=link type=float quantity="x" {
         doc "Minuend."
     }
+    arg in_2 kind=link type=float quantity="x" {
+        doc "Subtrahend."
+    }
+    output out type=float quantity="x" {
+        doc "in_1 - in_2, from the last run; 0 before the first."
+    }
+}
 ```
 
 Peripheral drivers and chip families have descriptions too. See the [module description format](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/module_description_format.md).
