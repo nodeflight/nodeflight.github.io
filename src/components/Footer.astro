@@ -1,0 +1,33 @@
+---
+import { organization, repositoryUrl } from "../lib/github";
+
+const trackers = ["nodeflight-fw", "nodeflight-tools", "nodeflight-vscode"];
+---
+
+<footer>
+  <div class="container">
+    <p>NodeFlight by pengi. The software is under GPL-3.0, and egui_flowgraph under MIT OR Apache-2.0.</p>
+    <p>
+      <a href={organization}>GitHub organization</a>
+      {trackers.map((name) => <a href={`${repositoryUrl(name)}/issues`}>{name} issues</a>)}
+    </p>
+  </div>
+</footer>
+
+<style>
+  footer {
+    margin-top: 6rem;
+    border-top: 1.5px solid var(--line);
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  .container {
+    padding-block: 2rem 2.5rem;
+  }
+  p:last-child {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.75rem;
+    margin: 0;
+  }
+</style>

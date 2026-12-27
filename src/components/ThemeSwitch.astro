@@ -1,0 +1,46 @@
+<button type="button" class="no-js-hidden" id="theme-switch" aria-label="Switch theme">
+  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+    <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"></circle>
+    <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"></path>
+  </svg>
+</button>
+
+<script>
+  const root = document.documentElement;
+  const button = document.getElementById("theme-switch")!;
+  const systemDark = matchMedia("(prefers-color-scheme: dark)");
+
+  const current = () => root.dataset.theme ?? (systemDark.matches ? "dark" : "light");
+  const other = () => (current() === "dark" ? "light" : "dark");
+  const label = () => button.setAttribute("aria-label", `Switch to ${other()} theme`);
+
+  button.addEventListener("click", () => {
+    root.dataset.theme = other();
+    try {
+      localStorage.setItem("theme", root.dataset.theme);
+    } catch {
+      // Storage can be blocked. The theme then lasts until the next page.
+    }
+    label();
+  });
+  systemDark.addEventListener("change", label);
+  label();
+</script>
+
+<style>
+  button {
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  button:hover {
+    background: var(--raised);
+  }
+</style>

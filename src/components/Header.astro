@@ -1,0 +1,90 @@
+---
+import logo from "../assets/logo.svg";
+import { organization } from "../lib/github";
+import ThemeSwitch from "./ThemeSwitch.astro";
+
+const links = [
+  { href: "/fpv/", label: "FPV" },
+  { href: "/build/", label: "Build" },
+  { href: "/develop/", label: "Develop" },
+  { href: "/overview/", label: "Overview" },
+];
+---
+
+<header class="container">
+  <a class="brand" href="/">
+    <img src={logo.src} width="40" height="40" alt="" />
+    NodeFlight
+  </a>
+  <nav aria-label="Pages">
+    {
+      links.map(({ href, label }) => (
+        <a href={href} aria-current={Astro.url.pathname === href ? "page" : undefined}>
+          {label}
+        </a>
+      ))
+    }
+  </nav>
+  <div class="tools">
+    <a href={organization}>GitHub</a>
+    <ThemeSwitch />
+  </div>
+</header>
+
+<style>
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 2.5rem;
+    padding-block: 0.9rem;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    color: var(--ink);
+    font-size: 1.15rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  nav {
+    display: flex;
+    gap: 1.75rem;
+  }
+  nav a {
+    position: relative;
+    padding-block: 0.5rem;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  /* The current page has a wire with a port under its name. */
+  nav a::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0.15rem;
+    height: 3px;
+    border-radius: 2px;
+    background: transparent;
+  }
+  nav a:hover::after {
+    background: var(--line);
+  }
+  nav a[aria-current]::after {
+    background: var(--accent-deep);
+  }
+  .tools {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-left: auto;
+  }
+  @media (max-width: 47rem) {
+    nav {
+      order: 1;
+      flex-basis: 100%;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+  }
+</style>

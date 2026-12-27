@@ -1,0 +1,44 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base title="Page not found" description="The address does not match a page of this site.">
+  <div class="canvas">
+    <div class="container">
+      <svg viewBox="0 0 400 90" aria-hidden="true">
+        <path class="wire" d="M70 45H165M235 45H330"></path>
+        <rect x="12" y="24" width="58" height="42" rx="10"></rect>
+        <rect x="330" y="24" width="58" height="42" rx="10"></rect>
+        <path class="end" d="M165 31V59M235 31V59"></path>
+      </svg>
+      <h1>Page not found</h1>
+      <p>This wire leads nowhere. The address does not match a page of this site.</p>
+      <p><a href="/">Go to the front page</a></p>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .container {
+    padding-block: clamp(3rem, 10vw, 7rem);
+  }
+  svg {
+    width: 25rem;
+    margin-bottom: 2rem;
+  }
+  h1 {
+    margin-bottom: 1rem;
+  }
+  rect {
+    fill: var(--port);
+  }
+  .wire {
+    stroke: var(--wire);
+    stroke-width: 7;
+  }
+  .end {
+    stroke: var(--accent-deep);
+    stroke-width: 7;
+    stroke-linecap: round;
+  }
+</style>
