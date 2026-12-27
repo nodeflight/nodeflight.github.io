@@ -62,15 +62,16 @@ nfmcp:
 
 nfgui:
   name: Graphical editor
-  summary: Edits the graphs of a project and the values of its params. It cannot build or deploy yet.
+  summary: Edits the graphs of a project and the values of its params. It cannot build, deploy or simulate yet.
   state: in development
   source: { repository: nodeflight-tools, path: docs/nfgui.md }
 
 nfsim:
   name: nfsim
-  summary: Runs simulation scenarios and reports the results.
-  state: planned
-  source: { repository: nodeflight-tools, path: README.md }
+  summary: Runs scenarios in simulated time and checks the recorded signals against limits.
+  # Tested only with firmware that is newer than `main` of nodeflight-fw.
+  state: in development
+  source: { repository: nodeflight-tools, path: docs/nfsim.md }
 
 live-view:
   name: Live signal view

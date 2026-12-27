@@ -14,4 +14,4 @@ chain:
   device: The firmware loads the list and runs the blocks at fixed rates.
 ---
 
-The firmware runs on STM32F7 development boards, and the command-line tools compile and deploy projects. A project is a set of text files. The graphical editor changes its diagrams and values, and cannot build or deploy yet.
+The firmware runs on STM32F7 development boards, and the command-line tools compile and deploy projects. A project is a set of text files. The graphical editor changes its diagrams and values, and cannot build, deploy or simulate yet.
