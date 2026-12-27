@@ -1,0 +1,33 @@
+# nodeflight.github.io
+
+Website of [NodeFlight](https://github.com/nodeflight), a static site built with [Astro](https://astro.build). A push to `master` builds and publishes it with `.github/workflows/pages.yml`.
+
+## Preview and build
+
+Requires Node.js 22.23.4 or later.
+
+```sh
+npm ci
+npm run dev       # preview with live reload, at http://localhost:4321
+npm run build     # checks types and content, writes dist/
+npm run preview   # serves dist/
+```
+
+## Edit
+
+| Change | File |
+| - | - |
+| Text of a page, and its card on the front page | `src/content/pages/<page>.md` |
+| State, purpose and documentation link of a component | `src/data/status.yaml` |
+| Repositories and licences | `src/data/repositories.yaml` |
+| Boxes and wires of the overview diagram | `src/lib/overview.ts` |
+| Colours of both themes | `src/styles/global.css` |
+
+The cards, the status table and the overview diagram read `status.yaml`. Only components on `main` of their repository count as available. `src/content.config.ts` defines the fields, and the build fails on an unknown state or field.
+
+## Replace the hero image
+
+1. Replace `src/assets/editor-hero.png`. The build creates the smaller sizes. An image of 2880 × 1800 pixels matches the current frame.
+2. Update `alt` and `caption` under `hero` in `src/content/pages/home.md`.
+
+On a phone, the front page shows a crop of the image. `.window img` in `src/pages/index.astro` sets it.
