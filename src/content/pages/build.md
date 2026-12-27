@@ -74,6 +74,7 @@ Click the block `lp`. The window has these parts:
 - **Project**, on the left, lists the graphs of the project.
 - **Catalog**, a tab behind Project, has the blocks that you can add.
 - **Stages**, the third tab, divides a larger system into parts that the board loads one after the other. This example has one stage, so you can leave the tab and the field **Stage** of a block as they are.
+- **Pins**, the fourth tab, lists the pins of the chip that the hardware blocks use. The steps below change no pins.
 - **The graph**, in the middle, is the diagram.
 - **Inspector**, on the right, shows the fields of the selected block. With nothing selected, it shows those of the graph.
 - **Problems**, at the bottom, lists what the compiler finds. It checks the project after each change.

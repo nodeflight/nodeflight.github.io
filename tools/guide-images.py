@@ -236,13 +236,14 @@ def perform(editor):
     """Performs the steps of the guide. The titles are those of the page."""
     # 2. Open the project
     editor.resize(OVERVIEW)
-    # The left panel is too narrow for its three tabs at this size.
-    editor.drag((201, 400), (228, 400))
+    # The left panel is too narrow for its four tabs at this size.
+    editor.drag((242, 400), (294, 400))
     editor.click(FIT)
-    editor.click((636, 229))
+    editor.click((659, 234))
     editor.move((400, 440))
     editor.shoot("window", 0, 0, *OVERVIEW)
-    editor.drag((228, 400), (201, 400))
+    # The later steps need the width for the diagram.
+    editor.drag((294, 400), (201, 400))
     editor.resize(WINDOW)
 
     # 3. Read the diagram
@@ -256,7 +257,7 @@ def perform(editor):
     # 4. Change a value. The wider inspector shows the names of the params.
     editor.click((609, 333))
     editor.click(EMPTY)
-    editor.drag((912, 400), (780, 400))
+    editor.drag((926, 400), (780, 400))
     editor.click(EMPTY)
     editor.click(LP_GAIN)
     editor.fill((1000, 558), "20.0")
