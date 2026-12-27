@@ -1,0 +1,36 @@
+<path class="wire" d="M60 105H102M138 105H345M300 105V206Q300 224 282 224H138Q120 224 120 206V130"></path>
+<path class="signal" pathLength="100" d="M138 105H300V206Q300 224 282 224H138Q120 224 120 206V130"></path>
+<path class="wire-end" d="M120 122L109 142H131Z"></path>
+<circle class="wire-end" cx="300" cy="105" r="8"></circle>
+<rect class="port" x="12" y="84" width="58" height="42" rx="10"></rect>
+<rect class="port" x="332" y="84" width="58" height="42" rx="10"></rect>
+<circle class="sum" cx="120" cy="105" r="19"></circle>
+<path class="sign" d="M111 105H129M120 96V114"></path>
+<rect class="node" x="166" y="52" width="106" height="106" rx="18"></rect>
+<path class="axis" d="M184 70V140H256"></path>
+<path class="curve" d="M186 138C196 138 196 88 209 88S222 106 230 104S242 99 254 99"></path>
+<rect class="port" x="181" y="203" width="58" height="42" rx="10"></rect>
+
+<style>
+  .sum {
+    fill: var(--surface);
+    stroke: var(--wire);
+    stroke-width: 7;
+  }
+  .sign {
+    fill: none;
+    stroke: var(--wire);
+    stroke-width: 4;
+  }
+  .axis {
+    fill: none;
+    stroke: var(--port);
+    stroke-width: 4;
+  }
+  .curve {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 7;
+    stroke-linecap: round;
+  }
+</style>

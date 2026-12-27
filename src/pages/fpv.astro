@@ -1,0 +1,14 @@
+---
+import { getEntry, render } from "astro:content";
+import Illustration from "../components/Illustration.astro";
+import Page from "../layouts/Page.astro";
+
+const page = await getEntry("useCases", "fpv");
+if (!page) throw new Error("[content error]: Missing page fpv");
+const { Content, headings } = await render(page);
+---
+
+<Page {...page.data} headings={headings}>
+  <Illustration slot="illustration" name={page.data.illustration} />
+  <Content />
+</Page>

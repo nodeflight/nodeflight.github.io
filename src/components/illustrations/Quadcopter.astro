@@ -1,0 +1,39 @@
+---
+const rotors = [
+  { x: 75, y: 65, arm: "M160 128H93Q75 128 75 110V65" },
+  { x: 325, y: 65, arm: "M240 128H307Q325 128 325 110V65" },
+  { x: 75, y: 235, arm: "M160 172H93Q75 172 75 190V235" },
+  { x: 325, y: 235, arm: "M240 172H307Q325 172 325 190V235" },
+];
+---
+
+{
+  rotors.map(({ x, y, arm }) => (
+    <>
+      <circle class="guard" cx={x} cy={y} r="48" />
+      <path class="wire" d={arm} />
+      <path class="signal" pathLength="100" d={arm} />
+      <rect class="port" x={x - 24} y={y - 17} width="48" height="34" rx="9" />
+      <path class="blade" d={`M${x - 41} ${y}H${x + 41}`} />
+    </>
+  ))
+}
+<rect class="node" x="148" y="98" width="104" height="104" rx="18"></rect>
+<path class="accent" d="M200 116L229 181L200 167Z"></path>
+<path class="accent-deep" d="M200 116L171 181L200 167Z"></path>
+
+<style>
+  .guard {
+    fill: none;
+    stroke: var(--port);
+    stroke-width: 2.5;
+  }
+  .blade {
+    stroke: var(--node);
+    stroke-width: 6;
+    stroke-linecap: round;
+    transform-box: fill-box;
+    transform-origin: center;
+    rotate: -28deg;
+  }
+</style>

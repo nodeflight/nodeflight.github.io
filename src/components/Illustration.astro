@@ -1,0 +1,58 @@
+---
+import type { CollectionEntry } from "astro:content";
+import Chip from "./illustrations/Chip.astro";
+import ControlLoop from "./illustrations/ControlLoop.astro";
+import Quadcopter from "./illustrations/Quadcopter.astro";
+
+interface Props {
+  name: CollectionEntry<"useCases">["data"]["illustration"];
+}
+const drawings = { quadcopter: Quadcopter, "control loop": ControlLoop, chip: Chip };
+const Drawing = drawings[Astro.props.name];
+---
+
+<svg class="illustration" viewBox="0 0 400 300" aria-hidden="true"><Drawing /></svg>
+
+<style>
+  .illustration {
+    display: block;
+    width: 100%;
+  }
+  .illustration :global(.wire) {
+    fill: none;
+    stroke: var(--wire);
+    stroke-width: 7;
+  }
+  .illustration :global(.wire-end) {
+    fill: var(--wire);
+  }
+  .illustration :global(.port) {
+    fill: var(--port);
+  }
+  .illustration :global(.node) {
+    fill: var(--node);
+  }
+  .illustration :global(.accent) {
+    fill: var(--accent);
+  }
+  .illustration :global(.accent-deep) {
+    fill: var(--accent-deep);
+  }
+  .illustration :global(.signal) {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 7;
+    stroke-dasharray: 9 191;
+    stroke-dashoffset: 10;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .illustration :global(.signal) {
+      animation: signal 4.5s linear infinite;
+    }
+  }
+  @keyframes signal {
+    to {
+      stroke-dashoffset: -190;
+    }
+  }
+</style>

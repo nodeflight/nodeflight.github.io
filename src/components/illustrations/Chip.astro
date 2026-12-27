@@ -1,0 +1,44 @@
+---
+const offsets = [0, 34, 68, 102];
+const wires = [
+  "M118 99H92Q74 99 74 81V74Q74 56 56 56H50",
+  "M118 201H92Q74 201 74 219V226Q74 244 56 244H50",
+  "M282 99H308Q326 99 326 81V74Q326 56 344 56H350",
+  "M282 201H308Q326 201 326 219V226Q326 244 344 244H350",
+];
+const ports = [
+  [8, 35],
+  [8, 223],
+  [334, 35],
+  [334, 223],
+];
+---
+
+{wires.map((d) => <path class="wire" d={d} />)}
+{wires.map((d) => <path class="signal" pathLength="100" d={d} />)}
+{ports.map(([x, y]) => <rect class="port" x={x} y={y} width="58" height="42" rx="10" />)}
+{
+  offsets.map((offset) => (
+    <>
+      <rect class="port" x="108" y={92 + offset} width="22" height="14" rx="4" />
+      <rect class="port" x="270" y={92 + offset} width="22" height="14" rx="4" />
+      <rect class="port" x={142 + offset} y="58" width="14" height="22" rx="4" />
+      <rect class="port" x={142 + offset} y="220" width="14" height="22" rx="4" />
+    </>
+  ))
+}
+<rect class="node" x="122" y="72" width="156" height="156" rx="18"></rect>
+<path class="code" d="M146 104H206M166 128H190M166 172H234M146 196H176"></path>
+<path class="code accent-line" d="M166 150H214M210 128H238"></path>
+
+<style>
+  .code {
+    fill: none;
+    stroke: var(--node-ink);
+    stroke-width: 9;
+    stroke-linecap: round;
+  }
+  .accent-line {
+    stroke: var(--accent-deep);
+  }
+</style>

@@ -1,0 +1,122 @@
+---
+import type { MarkdownHeading } from "astro";
+import Base from "./Base.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  lead: string;
+  headings: Pick<MarkdownHeading, "depth" | "slug" | "text">[];
+}
+const { title, description, lead, headings } = Astro.props;
+const sections = headings.filter(({ depth }) => depth === 2);
+---
+
+<Base title={title} description={description}>
+  <div class="canvas">
+    <div class:list={["container", "head", { illustrated: Astro.slots.has("illustration") }]}>
+      <div>
+        <h1>{title}</h1>
+        <p class="lead">{lead}</p>
+      </div>
+      <slot name="illustration" />
+    </div>
+  </div>
+  <slot name="full" />
+  <div class="container body">
+    <nav aria-label="On this page">
+      <ul>
+        {sections.map(({ slug, text }) => <li><a href={`#${slug}`}>{text}</a></li>)}
+      </ul>
+    </nav>
+    <div class="prose"><slot /></div>
+  </div>
+</Base>
+
+<style>
+  .head {
+    display: grid;
+    gap: 1.5rem 3rem;
+    align-items: center;
+    padding-block: clamp(2rem, 5vw, 4rem);
+  }
+  .lead {
+    max-width: 36rem;
+    margin: 1.1rem 0 0;
+    font-size: clamp(1.1rem, 1rem + 0.5vw, 1.3rem);
+    line-height: 1.55;
+  }
+  .head :global(.illustration) {
+    max-width: 22rem;
+  }
+  .body {
+    padding-top: clamp(2rem, 5vw, 3.5rem);
+  }
+  .prose {
+    max-width: 46rem;
+    min-width: 0;
+  }
+  nav {
+    display: none;
+  }
+  @media (min-width: 48rem) {
+    .illustrated {
+      grid-template-columns: 3fr 2fr;
+    }
+    .head :global(.illustration) {
+      max-width: none;
+    }
+  }
+  @media (min-width: 64rem) {
+    .body {
+      display: grid;
+      grid-template-columns: 15rem minmax(0, 1fr);
+      gap: 4rem;
+    }
+    nav {
+      display: block;
+    }
+    ul {
+      position: sticky;
+      top: 2rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    li {
+      position: relative;
+      padding: 0 0 1.1rem 1.75rem;
+      line-height: 1.35;
+    }
+    /* A wire with one port per section */
+    li:not(:last-child)::before {
+      content: "";
+      position: absolute;
+      top: 0.7em;
+      bottom: -0.7em;
+      left: 6px;
+      border-left: 3px solid var(--line);
+    }
+    li::after {
+      content: "";
+      position: absolute;
+      top: 0.3em;
+      left: 0;
+      width: 15px;
+      height: 11px;
+      border-radius: 3px;
+      background: var(--port);
+    }
+    li:hover::after {
+      background: var(--accent-deep);
+    }
+    nav a {
+      color: var(--ink);
+      font-size: 0.95rem;
+      text-decoration: none;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+  }
+</style>
