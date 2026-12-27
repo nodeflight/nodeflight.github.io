@@ -41,7 +41,7 @@ const cards = await Promise.all(
                 src={hero[theme]}
                 alt={hero.alt}
                 widths={[720, 1080, 1440, 2160]}
-                sizes="(min-width: 64rem) 45rem, 116vw"
+                sizes="(min-width: 64rem) 45rem, (min-width: 48rem) 100vw, 190vw"
                 loading="lazy"
                 fetchpriority="high"
               />
@@ -146,9 +146,9 @@ const cards = await Promise.all(
       aspect-ratio: 2;
     }
     .window img {
-      width: 116%;
+      width: 190%;
       max-width: none;
-      margin: -6% 0 0 -16%;
+      margin: -27% 0 0 -41.2%;
     }
   }
   @media (min-width: 64rem) {
