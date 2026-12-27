@@ -28,17 +28,18 @@ Each module has a description file next to its C file, with its arguments, outpu
 ```kdl
 module sub_f {
     doc "Subtracts one float link from another on each run of a schedule."
+    symbol difference
     arg schedule kind=scheduler dir=in {
         doc "Schedule that runs the subtraction."
     }
-    arg in_1 kind=link type=float quantity="x" {
+    arg pos kind=link type=float quantity="x" {
         doc "Minuend."
     }
-    arg in_2 kind=link type=float quantity="x" {
+    arg neg kind=link type=float quantity="x" {
         doc "Subtrahend."
     }
     output out type=float quantity="x" {
-        doc "in_1 - in_2, from the last run; 0 before the first."
+        doc "pos - neg, from the last run; 0 before the first."
     }
 }
 ```
