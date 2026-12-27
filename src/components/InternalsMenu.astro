@@ -1,0 +1,63 @@
+---
+import { subpages, subpageUrl } from "../lib/internals";
+
+const links = [
+  { href: "/internals/", label: "Overview" },
+  ...(await subpages()).map(({ id, data }) => ({ href: subpageUrl(id), label: data.title })),
+];
+---
+
+<nav class="submenu" aria-label="Under the hood">
+  <ul>
+    {
+      links.map(({ href, label }) => (
+        <li>
+          <a href={href} aria-current={Astro.url.pathname === href ? "page" : undefined}>
+            {label}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<style>
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  a {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.45rem 0.9rem;
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 0.95rem;
+    text-decoration: none;
+  }
+  /* A port, as in the list of sections */
+  a::before {
+    content: "";
+    width: 15px;
+    height: 11px;
+    border-radius: 3px;
+    background: var(--port);
+  }
+  a:hover {
+    border-color: var(--accent-deep);
+  }
+  a[aria-current] {
+    border-color: var(--wire);
+    font-weight: 700;
+  }
+  a[aria-current]::before {
+    background: var(--accent-deep);
+  }
+</style>

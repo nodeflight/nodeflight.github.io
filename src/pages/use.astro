@@ -3,8 +3,8 @@ import { getEntry, render } from "astro:content";
 import Illustration from "../components/Illustration.astro";
 import Page from "../layouts/Page.astro";
 
-const page = await getEntry("useCases", "fpv");
-if (!page) throw new Error("[content error]: Missing page fpv");
+const page = await getEntry("useCases", "use");
+if (!page) throw new Error("[content error]: Missing page use");
 const { Content, headings } = await render(page);
 ---
 

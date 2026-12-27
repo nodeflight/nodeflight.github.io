@@ -34,6 +34,8 @@ const page = {
   description: z.string().max(160),
 };
 
+const article = { ...page, lead: z.string() };
+
 const home = defineCollection({
   loader: glob({ base: "src/content/pages", pattern: "home.md" }),
   schema: ({ image }) =>
@@ -51,10 +53,9 @@ const home = defineCollection({
 });
 
 const useCases = defineCollection({
-  loader: glob({ base: "src/content/pages", pattern: "{fpv,build,develop}.md" }),
+  loader: glob({ base: "src/content/pages", pattern: "{use,build,internals}.md" }),
   schema: z.strictObject({
-    ...page,
-    lead: z.string(),
+    ...article,
     illustration: z.enum(["quadcopter", "control loop", "chip"]),
     // Position among the cards of the front page.
     order: z.int(),
@@ -64,9 +65,15 @@ const useCases = defineCollection({
   }),
 });
 
-const overview = defineCollection({
-  loader: glob({ base: "src/content/pages", pattern: "overview.md" }),
-  schema: z.strictObject({ ...page, lead: z.string() }),
+const internals = defineCollection({
+  loader: glob({ base: "src/content/pages/internals", pattern: "*.md" }),
+  schema: z.strictObject({
+    ...article,
+    // Position in the submenu and in the list of /internals/.
+    order: z.int(),
+    // Line below the title in the list of /internals/.
+    summary: z.string(),
+  }),
 });
 
-export const collections = { repositories, status, home, useCases, overview };
+export const collections = { repositories, status, home, useCases, internals };

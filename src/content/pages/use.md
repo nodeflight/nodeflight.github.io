@@ -1,0 +1,123 @@
+---
+title: Using NodeFlight
+description: How to run an existing NodeFlight project on your board. Flash the firmware, deploy, read the log, tune params, copy recordings. State of FPV drones.
+lead: Take an existing project, write it to a board, and tune it while it runs.
+illustration: quadcopter
+order: 1
+card:
+  title: Using NodeFlight
+  text: Deploying an existing system to your target, for example an FPV drone.
+components: [nfdevice, quadcopter]
+---
+
+## What you need
+
+- **A project for your board.** The hardware file of a project assigns the pins of one board, so another board needs another hardware file. The [example projects](https://github.com/nodeflight/nodeflight-tools/blob/main/tests/fixtures/examples/README.md) are for development boards. To make a system of your own, see [Build a control system](/build/).
+- **A development board.** The [firmware documentation](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/index.md#target-plaforms) lists the chips and how far each one is supported. The firmware has deployments for two boards, `nucleo-f722ze` and `nucleo-f746zg`. A deployment is the configuration that starts a board.
+- **An SD card**, connected to the pins that `boot.nfnet` of the deployment names. The device loads the project from the card.
+- **Two USB connections.** ST-LINK flashes the firmware. The USB port of the chip carries the log, the params and the files.
+- **The host programs `nfutil`, `nfbuild` and `nfdevice`.** There are no downloads. The [README of nodeflight-tools](https://github.com/nodeflight/nodeflight-tools/blob/main/README.md) describes how to build them from source.
+
+Deployment works from the command line. The steps below follow the documentation of the repositories. They are an outline, not a tested tutorial. In the commands, replace the names in angle brackets, `bench.nfproj` with your project file, and `nucleo-f722ze` with your board.
+
+## Flash the board
+
+In a checkout of `nodeflight-fw`, fetch the submodules, then build the firmware and flash it:
+
+```sh
+git submodule update --init
+./tools/deploy.sh deployments/nucleo-f722ze
+```
+
+[Compilation and installation](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/install.md) lists the programs that the build requires. The board needs this step once, and again for each new version of the firmware.
+
+## Compile the project
+
+The build of the firmware also writes a catalog, which describes the modules, pins and peripherals of that firmware. In the directory of the project, copy it to the path that the project names as its catalog, `catalog` in this example. Then compile the project:
+
+```sh
+nfutil catalog import <nodeflight-fw>/out/nucleo-f722ze/catalog catalog
+rm -rf build && nfbuild bench.nfproj --out build
+```
+
+[`nfbuild`](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/nfbuild.md) writes netlists, the files that the device loads, and a manifest with their checksums. It accepts only a missing or empty output directory.
+
+## Deploy
+
+`<port>` is the serial port of the device. On Linux, use its path in `/dev/serial/by-id/`, which stays the same after a restart.
+
+```sh
+nfdevice --port <port> deploy build
+nfdevice --port <port> info build
+```
+
+[`deploy`](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/nfdevice.md#deploy) checks that the build fits the firmware, writes the changed files to the SD card and restarts the device. It ends with `deployed:` and the name of the project when the device runs what you compiled. [`info`](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/nfdevice.md#info) repeats the comparison at any time, and prints the timing of the schedules.
+
+When the device rejects a line, `deploy` reports the line and the block in the project that it comes from. You can repeat the command after every failure.
+
+## Read the log
+
+```sh
+nfdevice --port <port> log
+```
+
+The command prints new log lines until you interrupt it. Only one program at a time can use the port, so stop the log before you start another command.
+
+## Tune while it runs
+
+A param is a number that the project declares for tuning. These commands list the params, and change one without a restart:
+
+```sh
+nfdevice --port <port> vars
+nfdevice --port <port> vars set lp_gain=20
+```
+
+The device checks the type and the range. It drops the value at the next restart, also at the restart of `deploy`. To keep the values, take them back into the project, compile it and deploy it:
+
+```sh
+nfdevice --port <port> pull bench.nfproj
+rm -rf build && nfbuild bench.nfproj --out build
+nfdevice --port <port> deploy build
+```
+
+[`pull`](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/nfdevice.md#pull) writes the changed values into the variables files of the project. With `--dry-run`, it prints the changes and writes nothing.
+
+## Copy recordings
+
+A project with a [recorder](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/configuration.md#recorders) writes signals to files on the SD card, numbered from `00001.nfrec`. When the disk of the recorder is `ext`, as in the deployments, the files are in `/ext/rec`. List them, copy one, and convert it to a CSV table:
+
+```sh
+nfdevice --port <port> ls /ext/rec
+nfdevice --port <port> get /ext/rec/00001.nfrec
+nfutil record to-csv 00001.nfrec 00001.csv
+```
+
+## FPV drones
+
+**NodeFlight cannot fly a drone today.** The quadcopter is the main target of the project, and its flight control is planned.
+
+The computation of a flight controller is usually fixed, and you tune its numbers. NodeFlight makes the computation itself a diagram: you can also add a filter, or change how the sticks act on the motors. The plan is a quadcopter project that you load, adapt to your drone and tune.
+
+### What exists
+
+These parts are in the firmware:
+
+- **Gyro and accelerometer:** a driver for the MPU-6500 sensor
+- **Receiver:** a module that decodes the F.Port protocol
+- **Servo output:** the pulse signal that servos use
+- **Recording and tuning:** the recorder and the params of the sections above
+
+### What is missing
+
+- A block for PID control
+- Motor output to ESCs, such as DShot
+- Attitude estimation, which works out the angle of the drone from its sensors
+- Arming and failsafe handling
+- A quadcopter project to load
+- Support for a flight controller board. Current work uses development boards
+
+Speed that suits a quadcopter is a design goal of the firmware. No flight has confirmed it.
+
+### Follow the progress
+
+Watch [nodeflight-fw](https://github.com/nodeflight/nodeflight-fw) on GitHub, which has the sensor, receiver and servo modules, or ask in its [issues](https://github.com/nodeflight/nodeflight-fw/issues). The table [State of the parts](/internals/#state-of-the-parts) shows what is available.

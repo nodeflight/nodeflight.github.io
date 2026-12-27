@@ -4,11 +4,17 @@ import { organization } from "../lib/github";
 import ThemeSwitch from "./ThemeSwitch.astro";
 
 const links = [
-  { href: "/fpv/", label: "FPV" },
+  { href: "/use/", label: "Use" },
   { href: "/build/", label: "Build" },
-  { href: "/develop/", label: "Develop" },
-  { href: "/overview/", label: "Overview" },
+  { href: "/internals/", label: "Under the hood" },
 ];
+
+/** Marks the open page as "page", and the section of an open subpage as "true". */
+function currentState(href: string): "page" | "true" | undefined {
+  const { pathname } = Astro.url;
+  if (pathname === href) return "page";
+  return pathname.startsWith(href) ? "true" : undefined;
+}
 ---
 
 <header class="container">
@@ -19,7 +25,7 @@ const links = [
   <nav aria-label="Pages">
     {
       links.map(({ href, label }) => (
-        <a href={href} aria-current={Astro.url.pathname === href ? "page" : undefined}>
+        <a href={href} aria-current={currentState(href)}>
           {label}
         </a>
       ))
@@ -58,7 +64,7 @@ const links = [
     color: var(--ink);
     text-decoration: none;
   }
-  /* The current page has a wire with a port under its name. */
+  /* The current section has a wire with a port under its name. */
   nav a::after {
     content: "";
     position: absolute;

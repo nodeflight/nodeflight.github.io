@@ -1,13 +1,9 @@
 ---
-title: Firmware and tools
-description: Where the NodeFlight firmware and host tools live, how the firmware is structured, and which documents to read first.
-lead: The firmware is C on FreeRTOS, for STM32 microcontrollers and as a native program. The host tools are Rust.
-illustration: chip
-order: 3
-card:
-  title: Read the firmware
-  text: See how the firmware loads and runs blocks, and how the host tools are built.
-components: [firmware, simulation]
+title: Firmware
+description: How the NodeFlight firmware loads and runs a netlist, how modules are described, how to build and test it, the simulation and the control protocol.
+lead: The firmware is C on FreeRTOS, for STM32 microcontrollers and as a native program.
+order: 2
+summary: How the firmware loads and runs blocks, its module descriptions, the simulation and the control protocol.
 ---
 
 ## Firmware structure
@@ -53,20 +49,22 @@ Peripheral drivers and chip families have descriptions too. See the [module desc
 
 The build uses the Lead Build System and ninja. `configure.sh` downloads the Arm toolchain. [Compilation and installation](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/install.md) lists the required programs, the targets, the deployments and the unit tests.
 
-The native target builds the firmware as a Linux program. It needs no board. The [simulation](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/simulation.md) runs on it, and the same inputs give identical output files.
+The native target builds the firmware as a Linux program. It needs no board.
 
-## Host tools
+## Simulation
 
-`nodeflight-tools` is a Rust workspace. The programs share the crates that parse, compile and edit projects. Start with the [README](https://github.com/nodeflight/nodeflight-tools/blob/main/README.md), then:
+A [simulation](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/simulation.md) runs a netlist on the native target, in simulated time. The modules, schedules and links are those of the firmware. In the netlist, simulated schedules, inputs and outputs take the place of the hardware. The inputs come from recorded or generated files, and the outputs go to files. The same inputs give identical output files.
 
-- [File formats](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/formats/README.md): projects, graphs, hardware files, variables and manifests
-- [Terminology](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/terminology.md): the words used across the repositories
-- [Edit commands](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/commands.md) and [queries](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/queries.md): the interface for scripts and AI clients
+[`nfutil record`](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/nfutil.md#record) converts these files from and to CSV, and also the recordings of a device.
 
-The host talks to a device over the NodeFlight Control Protocol. The [NFCP specification](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/nfcp-specification.md) defines its frames and commands.
+## Control protocol
 
-## Problems and suggestions
+The host talks to a device over the NodeFlight Control Protocol, NFCP. The protocol covers file transfer, params, the log and streams of values. The [NFCP specification](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/nfcp-specification.md) defines its frames and commands, and is enough to write a client.
 
-Report problems and suggestions in the issue tracker of the repository. Changes are accepted at the maintainer's discretion.
+## Reference
 
-Issue trackers: [nodeflight-fw](https://github.com/nodeflight/nodeflight-fw/issues), [nodeflight-tools](https://github.com/nodeflight/nodeflight-tools/issues), [nodeflight-vscode](https://github.com/nodeflight/nodeflight-vscode/issues).
+- [Configuration](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/configuration.md): netlist, stages, recorders, errors of the loader and boot sequence
+- [Catalog](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/catalog.md): the descriptions that a firmware build gives to the host tools
+- [Hardware descriptions](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/hardware_descriptions.md): chips with their pins, peripherals and memory
+- [Device identity and load status](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/identity.md): how a device reports what it runs
+- [Index of the firmware documentation](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/index.md)

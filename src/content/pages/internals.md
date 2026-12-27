@@ -1,7 +1,13 @@
 ---
-title: Overview
-description: How the NodeFlight repositories, programs, files and the device connect, and the state of every part.
+title: Under the hood
+description: How the NodeFlight repositories, programs, files and the device connect, with the file formats, the firmware, the host tools and the state of every part.
 lead: A project is a set of text files. The compiler turns it into netlists, and the firmware on the device loads them. Select a program in the diagram to open its documentation.
+illustration: chip
+order: 3
+card:
+  title: Under the hood
+  text: See how the toolchain fits together, with its file formats and the firmware.
+components: [firmware, nfutil]
 ---
 
 ## How the parts connect
@@ -17,5 +23,3 @@ lead: A project is a set of text files. The compiler turns it into netlists, and
 **The text files are the source.** Every editor and every program works on the same files. `nflsp` serves editors, and `nfmcp` serves AI clients.
 
 **The simulation runs the firmware modules on a computer.** Time is simulated, so the results do not depend on the speed of the computer.
-
-The [file formats](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/formats/README.md) and the [firmware documentation](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/index.md) have the details.

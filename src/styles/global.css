@@ -143,6 +143,11 @@ td {
 .prose > table {
   margin-bottom: 1.5rem;
 }
+/* File names and programs in the first column stay in one piece. */
+.prose td:first-child > a > code,
+.prose td:first-child > code {
+  white-space: nowrap;
+}
 .prose > h2:first-child {
   margin-top: 0;
 }

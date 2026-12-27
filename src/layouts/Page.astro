@@ -15,6 +15,7 @@ const sections = headings.filter(({ depth }) => depth === 2);
 <Base title={title} description={description}>
   <div class="canvas">
     <div class:list={["container", "head", { illustrated: Astro.slots.has("illustration") }]}>
+      <slot name="submenu" />
       <div>
         <h1>{title}</h1>
         <p class="lead">{lead}</p>
@@ -45,6 +46,9 @@ const sections = headings.filter(({ depth }) => depth === 2);
     margin: 1.1rem 0 0;
     font-size: clamp(1.1rem, 1rem + 0.5vw, 1.3rem);
     line-height: 1.55;
+  }
+  .head :global(.submenu) {
+    grid-column: 1 / -1;
   }
   .head :global(.illustration) {
     max-width: 22rem;

@@ -1,0 +1,60 @@
+---
+title: Host tools
+description: The Rust workspace of the NodeFlight host tools, with its programs and crates, the edit commands and queries for scripts, and the server for AI clients.
+lead: The programs on the computer are one Rust workspace. They share the crates that parse, compile and edit projects.
+order: 3
+summary: The programs and crates, the interface for scripts, and access for AI clients.
+---
+
+## The workspace
+
+The repository `nodeflight-tools` holds every host program. The [README](https://github.com/nodeflight/nodeflight-tools/blob/main/README.md) has the build steps, the checks and the state of each crate. The block diagram widget of the graphical editor is a repository of its own, [egui_flowgraph](https://github.com/nodeflight/egui_flowgraph).
+
+## Programs
+
+| Program | Use |
+| - | - |
+| [`nfbuild`](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/nfbuild.md) | Compile a project |
+| [`nfutil`](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/nfutil.md) | Check, format, compare, edit and draw project files, and convert recordings |
+| [`nfdevice`](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/nfdevice.md) | Deploy to a device, read its log and files, tune params |
+| [`nfgui`](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/nfgui.md) | Edit graphs in a window |
+| [`nflsp`](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/nflsp.md) | Serve text editors |
+| [`nfmcp`](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/nfmcp.md) | Serve AI clients |
+
+[State of the parts](/internals/#state-of-the-parts) shows which programs are available.
+
+## Crates
+
+| Crate | Content |
+| - | - |
+| `nf-kdl` | Parser and printer for the KDL subset of the project files |
+| `nf-core` | Netlists, catalogs, project models and the compiler |
+| `nf-app` | An open project: edit commands, undo history, queries, access of AI clients |
+| `nf-layout` | Geometry and drawings of the diagrams |
+| `nf-diagram` | Diagrams in the window of the graphical editor |
+| `nf-watch` | Notice of files that change on disk |
+| `nf-mcp` | Tools that `nfmcp` offers |
+| `nf-record` | Reader and writer of recordings |
+| `nf-sim` | Runs a compiled project with the native firmware |
+| [`nfcp`](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/nfcp.md) | Client of the NodeFlight Control Protocol |
+
+## Edit commands and queries
+
+Scripts, the graphical editor and AI clients change a project through the same commands. A batch of [edit commands](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/commands.md) is JSON, and applies as a whole or not at all. [Queries](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/queries.md) describe a project as JSON, with the same names.
+
+```sh
+nfutil query bench.nfproj graph
+nfutil edit --dry-run bench.nfproj commands.json
+```
+
+`query` prints the top graph with what the compiler computes for it. `edit` applies the commands of a file, and with `--dry-run` prints the changes and writes nothing.
+
+## AI clients
+
+[`nfmcp`](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/nfmcp.md) is a server for the Model Context Protocol. A client can read one project, edit it, undo its edits and check the build. It cannot deploy to a device.
+
+Two settings limit the client, and the lower one applies: the option `--access` of the server, and the [`ai` node](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/formats/nfproj.md#ai-access) of the project file, with a level for each file. Without the `ai` node, a client has no access.
+
+## Terminology
+
+The [terminology](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/terminology.md) defines the words of the host tools, such as project, graph, stage and param, and names their counterparts in a netlist.

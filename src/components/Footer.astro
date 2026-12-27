@@ -1,7 +1,5 @@
 ---
-import { organization, repositoryUrl } from "../lib/github";
-
-const trackers = ["nodeflight-fw", "nodeflight-tools", "nodeflight-vscode"];
+import { issuesUrl, organization, trackers } from "../lib/github";
 ---
 
 <footer>
@@ -9,7 +7,7 @@ const trackers = ["nodeflight-fw", "nodeflight-tools", "nodeflight-vscode"];
     <p>NodeFlight by pengi. The software is under GPL-3.0, and egui_flowgraph under MIT OR Apache-2.0.</p>
     <p>
       <a href={organization}>GitHub organization</a>
-      {trackers.map((name) => <a href={`${repositoryUrl(name)}/issues`}>{name} issues</a>)}
+      {trackers.map((name) => <a href={issuesUrl(name)}>{name} issues</a>)}
     </p>
   </div>
 </footer>

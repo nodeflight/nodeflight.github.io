@@ -1,0 +1,58 @@
+---
+import { getEntry, render } from "astro:content";
+import Illustration from "../../components/Illustration.astro";
+import InternalsMenu from "../../components/InternalsMenu.astro";
+import OverviewDiagram from "../../components/OverviewDiagram.astro";
+import Repositories from "../../components/Repositories.astro";
+import StatusTable from "../../components/StatusTable.astro";
+import Subpages from "../../components/Subpages.astro";
+import Page from "../../layouts/Page.astro";
+import { issuesUrl, trackers } from "../../lib/github";
+
+const page = await getEntry("useCases", "internals");
+if (!page) throw new Error("[content error]: Missing page internals");
+const { Content, headings } = await render(page);
+const section = (slug: string, text: string) => ({ depth: 2, slug, text });
+const details = section("details", "Details");
+const state = section("state-of-the-parts", "State of the parts");
+const repositories = section("repositories", "Repositories");
+const problems = section("problems-and-suggestions", "Problems and suggestions");
+---
+
+<Page {...page.data} headings={[...headings, details, state, repositories, problems]}>
+  <InternalsMenu slot="submenu" />
+  <Illustration slot="illustration" name={page.data.illustration} />
+  <figure slot="full" class="container">
+    <OverviewDiagram />
+    <figcaption>
+      Boxes with a border are programs and parts of the firmware, with their repository. Filled boxes
+      are files and the device. A dashed border marks a part that is not available yet.
+    </figcaption>
+  </figure>
+  <Content />
+  <h2 id={details.slug}>{details.text}</h2>
+  <Subpages />
+  <h2 id={state.slug}>{state.text}</h2>
+  <p>A part is available when it is on the <code>main</code> branch of its repository and usable.</p>
+  <StatusTable />
+  <h2 id={repositories.slug}>{repositories.text}</h2>
+  <Repositories />
+  <h2 id={problems.slug}>{problems.text}</h2>
+  <p>
+    Report problems and suggestions in the issue tracker of the repository. Changes are accepted at
+    the maintainer's discretion.
+  </p>
+  <ul>
+    {trackers.map((name) => <li><a href={issuesUrl(name)}>Issues of {name}</a></li>)}
+  </ul>
+</Page>
+
+<style>
+  figure {
+    padding-top: 2rem;
+  }
+  figcaption {
+    max-width: 46rem;
+    margin-top: 1.5rem;
+  }
+</style>
