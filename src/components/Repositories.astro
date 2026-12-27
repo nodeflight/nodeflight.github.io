@@ -1,0 +1,47 @@
+---
+import { getCollection } from "astro:content";
+import { repositoryUrl } from "../lib/github";
+
+const repositories = (await getCollection("repositories")).sort((a, b) =>
+  a.id.localeCompare(b.id, "en"),
+);
+---
+
+<ul class="repositories">
+  {
+    repositories.map(({ id, data }) => (
+      <li>
+        <a href={repositoryUrl(id)}>{id}</a>
+        <p>{data.summary}</p>
+        <p class="licence">Licence: {data.licence}</p>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .repositories {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: 1rem;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    margin: 0;
+    padding: 1.1rem 1.25rem;
+    border: 1.5px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+  a {
+    font-weight: 700;
+  }
+  p {
+    margin: 0.4rem 0 0;
+  }
+  .licence {
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+</style>

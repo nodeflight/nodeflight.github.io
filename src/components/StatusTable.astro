@@ -1,0 +1,83 @@
+---
+import { componentsIn, documentation, states } from "../lib/status";
+import StateBadge from "./StateBadge.astro";
+
+const groups = await Promise.all(
+  states.map(async (state) => ({ state, components: await componentsIn(state) })),
+);
+---
+
+<table class="status">
+  <thead>
+    <tr><th scope="col">Part</th><th scope="col">Purpose</th><th scope="col">Repository</th></tr>
+  </thead>
+  {
+    groups.map(({ state, components }) => (
+      <tbody>
+        <tr class="state">
+          <th scope="rowgroup" colspan="3">
+            <StateBadge state={state} />
+          </th>
+        </tr>
+        {components.map((component) => (
+          <tr>
+            <th scope="row">
+              {component.data.source ? (
+                <a href={documentation(component)}>{component.data.name}</a>
+              ) : (
+                component.data.name
+              )}
+            </th>
+            <td>{component.data.summary}</td>
+            <td class="repository">{component.data.source?.repository.id ?? "None yet"}</td>
+          </tr>
+        ))}
+      </tbody>
+    ))
+  }
+</table>
+
+<style>
+  .status {
+    margin-block: 1.5rem 0;
+  }
+  .state th {
+    padding-block: 1.75rem 0.6rem;
+    border-bottom: 2px solid var(--wire);
+  }
+  .state :global(.badge) {
+    font-size: 1rem;
+  }
+  tbody th[scope="row"] {
+    white-space: nowrap;
+  }
+  .repository {
+    font-size: 0.875rem;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  @media (max-width: 45rem) {
+    thead {
+      position: absolute;
+      clip-path: inset(50%);
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+    .status,
+    tbody,
+    tr,
+    th,
+    td {
+      display: block;
+    }
+    tr:not(.state) {
+      padding-block: 0.8rem;
+      border-bottom: 1px solid var(--line);
+    }
+    tr:not(.state) > * {
+      padding: 0;
+      border: 0;
+    }
+  }
+</style>

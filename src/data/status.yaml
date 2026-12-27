@@ -1,0 +1,96 @@
+# State of every component. Cards, tables and the overview diagram read this file.
+#
+# state: available        on `main` of its repository, and usable
+#        in development  on `main` of its repository, not usable yet
+#        planned         not on `main`
+# source: repository (a key of repositories.yaml) and the file that documents
+#         the component, as a path on `main`. A planned component can omit it.
+
+firmware:
+  name: NodeFlight firmware
+  summary: Loads a netlist at start and runs its blocks on fixed schedules.
+  state: available
+  source: { repository: nodeflight-fw, path: docs/index.md }
+
+catalog:
+  name: Catalog
+  summary: Describes the modules, pins and peripherals of one board to the host programs.
+  state: available
+  source: { repository: nodeflight-fw, path: docs/catalog.md }
+
+recorder:
+  name: Recorder
+  summary: Writes samples of a schedule to the SD card.
+  state: available
+  source: { repository: nodeflight-fw, path: docs/record_format.md }
+
+simulation:
+  name: Simulation
+  summary: Runs the firmware modules as a native program in simulated time.
+  state: available
+  source: { repository: nodeflight-fw, path: docs/simulation.md }
+
+nfbuild:
+  name: nfbuild
+  summary: Compiles a project to netlists and a manifest.
+  state: available
+  source: { repository: nodeflight-tools, path: docs/nfbuild.md }
+
+nfutil:
+  name: nfutil
+  summary: Checks, formats, compares, edits and draws project files.
+  state: available
+  source: { repository: nodeflight-tools, path: docs/nfutil.md }
+
+nfdevice:
+  name: nfdevice
+  summary: Deploys a build, reads the log and files, and changes parameters.
+  state: available
+  source: { repository: nodeflight-tools, path: docs/nfdevice.md }
+
+nflsp:
+  name: nflsp
+  summary: Language server for any editor with an LSP client.
+  state: available
+  source: { repository: nodeflight-tools, path: docs/nflsp.md }
+
+nfmcp:
+  name: nfmcp
+  summary: Gives AI clients access to one project, within limits that the user sets.
+  state: available
+  source: { repository: nodeflight-tools, path: docs/nfmcp.md }
+
+nfgui:
+  name: Graphical editor
+  summary: Draws and edits graphs. On main, it opens a window with an empty graph.
+  state: in development
+  source: { repository: nodeflight-tools, path: README.md }
+
+nfsim:
+  name: nfsim
+  summary: Runs simulation scenarios and reports the results.
+  state: planned
+  source: { repository: nodeflight-tools, path: README.md }
+
+live-view:
+  name: Live signal view
+  summary: Streams signals to the host programs while the device runs.
+  state: planned
+  source: { repository: nodeflight-tools, path: docs/nfcp.md }
+
+vscode:
+  name: VS Code extension
+  summary: Highlights NodeFlight files, connects nflsp, and runs builds and checks.
+  state: available
+  source: { repository: nodeflight-vscode, path: README.md }
+
+flowgraph:
+  name: egui_flowgraph
+  summary: Block diagram widget that the graphical editor builds on.
+  state: available
+  source: { repository: egui_flowgraph, path: README.md }
+
+quadcopter:
+  name: Quadcopter control
+  summary: Attitude estimation, rate control, ESC output, arming and failsafe handling.
+  state: planned

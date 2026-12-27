@@ -1,0 +1,17 @@
+# Repositories of the GitHub organization, by name.
+
+nodeflight-fw:
+  licence: GPL-3.0
+  summary: Firmware in C, on FreeRTOS. Module descriptions, board deployments and simulation.
+
+nodeflight-tools:
+  licence: GPL-3.0
+  summary: Host programs in Rust. Compiler, checker, device client, language server and graphical editor.
+
+nodeflight-vscode:
+  licence: GPL-3.0
+  summary: Extension for VS Code. Highlighting, language server client and build tasks.
+
+egui_flowgraph:
+  licence: MIT OR Apache-2.0
+  summary: Block diagram widget in Rust, for any egui application. The graphical editor builds on it.

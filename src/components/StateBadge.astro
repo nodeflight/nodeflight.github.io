@@ -1,0 +1,50 @@
+---
+import { stateLabel, type State } from "../lib/status";
+
+interface Props {
+  state: State;
+}
+const { state } = Astro.props;
+---
+
+<span class:list={["badge", state.replace(" ", "-")]}>
+  <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">
+    <circle class="ring" cx="6" cy="6" r="4.75"></circle>
+    {state === "available" && <circle class="fill" cx="6" cy="6" r="4.75" />}
+    {state === "in development" && <path class="fill" d="M6 1.25a4.75 4.75 0 0 1 0 9.5z" />}
+  </svg>
+  {stateLabel[state]}
+</span>
+
+<style>
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45em;
+    font-size: 0.875rem;
+    white-space: nowrap;
+  }
+  svg {
+    flex: none;
+  }
+  .ring {
+    fill: none;
+    stroke: var(--mark);
+    stroke-width: 1.5;
+  }
+  .fill {
+    fill: var(--mark);
+  }
+  .badge {
+    --mark: var(--ink);
+  }
+  .in-development {
+    --mark: var(--link);
+  }
+  .planned {
+    --mark: var(--muted);
+  }
+  .planned .ring {
+    stroke-dasharray: 2 1.75;
+  }
+</style>
