@@ -13,7 +13,7 @@ components: [nfdevice, quadcopter]
 ## What you need
 
 - **A project for your board.** The hardware file of a project assigns the pins of one board, so another board needs another hardware file. The [example projects](https://github.com/nodeflight/nodeflight-tools/blob/main/tests/fixtures/examples/README.md) are for development boards. To make a system of your own, see [Build a control system](/build/).
-- **A development board.** The [firmware documentation](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/index.md#target-plaforms) lists the chips and how far each one is supported. The firmware has deployments for two boards, `nucleo-f722ze` and `nucleo-f746zg`. A deployment is the configuration that starts a board.
+- **A development board.** The [firmware documentation](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/index.md) lists the chips and how far each one is supported. The firmware has deployments for two boards, `nucleo-f722ze` and `nucleo-f746zg`. A deployment is the configuration that starts a board.
 - **An SD card**, connected to the pins that `boot.nfnet` of the deployment names. The device loads the project from the card.
 - **Two USB connections.** ST-LINK flashes the firmware. The USB port of the chip carries the log, the params and the files.
 - **The host programs `nfutil`, `nfbuild` and `nfdevice`.** There are no downloads. The [README of nodeflight-tools](https://github.com/nodeflight/nodeflight-tools/blob/main/README.md) describes how to build them from source.
@@ -65,7 +65,7 @@ The command prints new log lines until you interrupt it. Only one program at a t
 
 ## Tune while it runs
 
-A param is a number that the project declares for tuning. These commands list the params, and change one without a restart:
+A param is a number that the project declares for tuning. The first command lists the params with their names. The second one changes a param without a restart, here `lp_gain` of the example project `bench`:
 
 ```sh
 nfdevice --port <port> vars
