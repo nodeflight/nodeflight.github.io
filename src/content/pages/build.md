@@ -73,6 +73,7 @@ Click the block `lp`. The window has these parts:
 
 - **Project**, on the left, lists the graphs of the project.
 - **Catalog**, a tab behind Project, has the blocks that you can add.
+- **Stages**, the third tab, divides a larger system into parts that the board loads one after the other. This example has one stage, so you can leave the tab and the field **Stage** of a block as they are.
 - **The graph**, in the middle, is the diagram.
 - **Inspector**, on the right, shows the fields of the selected block. With nothing selected, it shows those of the graph.
 - **Problems**, at the bottom, lists what the compiler finds. It checks the project after each change.
@@ -103,6 +104,7 @@ Zoom in on the filter, on the right of the graph:
 - The bar at the top of a block shows its schedule. The filter runs on `fast`, 1000 times per second. The sine and the log run on `slow`, 100 times per second.
 - The badge z<sup>-1</sup> marks the feedback. `lp_err` reads the value that `lp` had in the previous run.
 - A diamond marks a wire between two schedules.
+- A label on a wire, such as `1/time`, is its physical quantity. In this example, a wire without a label carries a plain number. To see the quantity of any wire, hold the pointer over it.
 
 ## 4. Change a value
 
@@ -240,6 +242,7 @@ The command repeats the two warnings and writes its output to the directory `bui
 
 ## Next steps
 
+- Draw a filter of your own: **New graph** in the panel Project adds an empty graph, which you can then use as a block from the catalog.
 - Copy blocks with `Ctrl+C` and `Ctrl+V`, and turn a selection into a graph of its own with **Create subsystem** in the context menu.
 - Share graphs between projects. A [library](https://github.com/nodeflight/nodeflight-tools/tree/main/tests/fixtures/examples/nf-wave) holds graphs, such as a filter, and a project that uses it has them in its catalog.
 - Look up every key and action in the [reference of the editor](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/nfgui.md).

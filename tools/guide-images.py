@@ -23,7 +23,8 @@ SCALE = 2
 THEMES = ("light", "dark")
 PROGRAMS = ("Xvfb", "xdotool", "import", "convert")
 START_TIMEOUT = 30.0
-SETTLE_TIMEOUT = 5.0
+# A number of pictures and not a time, since one takes seconds on a computer with a heavy load.
+SETTLE_PICTURES = 40
 
 # A place without a block, a wire or a legend in every view below.
 EMPTY = (650, 470)
@@ -142,10 +143,9 @@ class Editor:
         return run("import", "-silent", "-window", "root", "ppm:-", env=self.env)
 
     def settle(self):
-        """Waits until the window has shown the same content twice, at most SETTLE_TIMEOUT."""
-        end = time.monotonic() + SETTLE_TIMEOUT
+        """Waits until the window has shown the same content twice, within SETTLE_PICTURES."""
         last = None
-        while time.monotonic() < end:
+        for _ in range(SETTLE_PICTURES):
             time.sleep(0.25)
             present = self.screen()
             if present == last:
@@ -236,10 +236,13 @@ def perform(editor):
     """Performs the steps of the guide. The titles are those of the page."""
     # 2. Open the project
     editor.resize(OVERVIEW)
+    # The left panel is too narrow for its three tabs at this size.
+    editor.drag((201, 400), (228, 400))
     editor.click(FIT)
-    editor.click((629, 227))
+    editor.click((636, 229))
     editor.move((400, 440))
     editor.shoot("window", 0, 0, *OVERVIEW)
+    editor.drag((228, 400), (201, 400))
     editor.resize(WINDOW)
 
     # 3. Read the diagram
@@ -276,9 +279,9 @@ def perform(editor):
     editor.release()
     editor.settle()
     editor.fill((1000, 114), "scale")
-    editor.choose((1000, 211), (912, 262))
+    editor.choose((1000, 247), (912, 298))
     editor.move(EMPTY)
-    editor.shoot("block", 480, 36, 1200, 412)
+    editor.shoot("block", 480, 36, 1200, 448)
 
     # 6. Draw a wire
     editor.press((450, 251), (494, 339))
@@ -296,7 +299,7 @@ def perform(editor):
     editor.move(EMPTY)
     editor.shoot("param", 782, 256, 1200, 660)
     editor.click((545, 330))
-    editor.choose((1000, 347), (950, 518))
+    editor.choose((1000, 383), (950, 554))
     editor.settle()
 
     # 8. Log the result
@@ -304,11 +307,11 @@ def perform(editor):
     editor.drag(FOUND, (700, 340))
     editor.settle()
     editor.fill((1000, 189), "result")
-    editor.choose((1000, 286), (914, 361))
-    editor.fill((1000, 325), "10")
+    editor.choose((1000, 322), (914, 397))
+    editor.fill((1000, 361), "10")
     editor.drag((595, 339), (648, 339))
     editor.move(EMPTY)
-    editor.shoot("result", 480, 36, 1200, 550)
+    editor.shoot("result", 480, 36, 1200, 586)
     editor.click(EMPTY)
     editor.key("ctrl+s")
     editor.settle()
