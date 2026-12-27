@@ -1,6 +1,6 @@
 # nodeflight.github.io
 
-Website of [NodeFlight](https://github.com/nodeflight), a static site built with [Astro](https://astro.build). A push to `master` builds and publishes it with `.github/workflows/pages.yml`.
+Website of [NodeFlight](https://github.com/nodeflight), a static site built with [Astro](https://astro.build). `.github/workflows/pages.yml` builds every pushed branch, and publishes `main`.
 
 ## Preview and build
 
