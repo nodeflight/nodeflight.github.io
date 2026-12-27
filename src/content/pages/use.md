@@ -28,9 +28,10 @@ Deployment works from the command line. The steps below follow the documentation
 
 ## Flash the board
 
-In a checkout of `nodeflight-fw`, fetch the submodules, then build the firmware and flash it:
+The present host programs cannot read the module descriptions of the newest firmware. Use the firmware commit `9e89c9f`, which fits them. In a checkout of `nodeflight-fw`, select that commit and fetch the submodules, then build the firmware and flash it:
 
 ```sh
+git checkout 9e89c9f
 git submodule update --init
 ./tools/deploy.sh deployments/nucleo-f722ze
 ```
@@ -111,15 +112,16 @@ These parts are in the firmware:
 - **Gyro and accelerometer:** drivers for the sensors MPU-6500 and MPU-6000. The one for the MPU-6000 has not run on hardware
 - **Receiver:** modules that decode the protocols F.Port and CRSF. The one for CRSF has not been tested with a receiver
 - **Motor output:** DShot 300 and 600. The signal has been checked on a development board, but not with an ESC or a motor
+- **Arming:** modules that give the motor output a permit to run, which expires after a short time. They have passed unit tests only, and have not been tried on a board or with a motor. See [Arming](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/configuration.md#arming)
 - **Servo output:** the pulse signal that servos use
 - **Recording and tuning:** the recorder and the params of the sections above
 
 ### What is missing
 
 - A block for PID control
-- A test of the motor output with ESCs and motors
+- A test of the motor output and the arming with ESCs and motors
 - Attitude estimation, which works out the angle of the drone from its sensors
-- Arming and failsafe handling
+- Failsafe handling for a drone
 - A quadcopter project to load
 - A flight controller board that runs. The firmware has a deployment for the Holybro Kakute F7 HDV, which builds but has not run on that board
 

@@ -92,5 +92,5 @@ flowgraph:
 
 quadcopter:
   name: Quadcopter control
-  summary: Attitude estimation, rate control, ESC output, arming and failsafe handling.
+  summary: Attitude estimation, rate control, failsafe handling and a project for a drone.
   state: planned

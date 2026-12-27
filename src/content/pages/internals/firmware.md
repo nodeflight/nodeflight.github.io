@@ -1,7 +1,7 @@
 ---
 title: Firmware
 description: How the NodeFlight firmware loads and runs a netlist, how modules are described, how to build and test it, the simulation and the control protocol.
-lead: The firmware is C on FreeRTOS, for STM32 and nRF52840 microcontrollers and as a native program.
+lead: The firmware is C on FreeRTOS, for STM32, nRF52840 and RP2350 microcontrollers and as a native program.
 order: 2
 summary: How the firmware loads and runs blocks, its module descriptions, the simulation and the control protocol.
 ---
@@ -53,8 +53,19 @@ Peripheral drivers and chip families have descriptions too. See the [module desc
 | STM32F746 | Partial support |
 | nRF52840 | Partial support |
 | STM32F745, F765, F405, F411, F446 | Builds, not run on hardware |
+| RP2350A, RP2354B | Builds, not run on hardware |
 
-On the nRF52840, control loops, servo output, digital inputs and outputs, the log and the disk over USB work. Receivers, motion sensors, SD cards and DShot do not work there yet. The [firmware documentation](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/index.md) has the current list.
+On the nRF52840, control loops, servo output, digital inputs and outputs, the log and the disk over USB work. Receivers, motion sensors, SD cards and DShot do not work there yet.
+
+The RP2350A is the chip of the Raspberry Pi Pico 2. The firmware has a deployment for that board, with a [board test](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/pico2.md#board-test) that has not been run yet.
+
+The [firmware documentation](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/index.md) has the current list.
+
+## Arming
+
+A module can hold back an output that can hurt, such as a motor, until it gets a permit. A permit expires 200 ms after its issue, so the output also stops when the module that issues it stops. The DShot modules need such a permit. Configurations with DShot from before this change have to be adapted.
+
+Arming has passed unit tests only. It has not been tried on a board or with a motor, and is no guarantee of safety. The section [Arming](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/configuration.md#arming) describes the modules and the sequence of the switches.
 
 ## Build and test the firmware
 
