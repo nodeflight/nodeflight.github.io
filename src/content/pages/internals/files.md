@@ -98,7 +98,7 @@ A [scenario](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/forma
 
 [`nfsim`](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/nfsim.md) runs scenarios. It builds the test bench around the graph, records the signals, checks them against the limits, and writes a report as text and JSON. The limits cover the range, the settling and the overshoot of a signal. The exit code tells a CI job whether every check passed.
 
-`nfsim` is in development and needs Linux. It also needs the native firmware, built from `nodeflight-fw`, and the catalog of that same build. It has been tested with a newer firmware than the published one, so it may not run with the firmware on `main` yet.
+`nfsim` needs Linux, the native firmware built from `nodeflight-fw`, and the catalog of that same build. There are no downloads of either program.
 
 A netlist that is written for the simulation runs in simulated time without a scenario. See [Simulation](/internals/firmware/#simulation).
 

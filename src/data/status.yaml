@@ -69,8 +69,7 @@ nfgui:
 nfsim:
   name: nfsim
   summary: Runs scenarios in simulated time and checks the recorded signals against limits.
-  # Tested only with firmware that is newer than `main` of nodeflight-fw.
-  state: in development
+  state: available
   source: { repository: nodeflight-tools, path: docs/nfsim.md }
 
 live-view:

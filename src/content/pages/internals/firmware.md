@@ -1,7 +1,7 @@
 ---
 title: Firmware
 description: How the NodeFlight firmware loads and runs a netlist, how modules are described, how to build and test it, the simulation and the control protocol.
-lead: The firmware is C on FreeRTOS, for STM32 microcontrollers and as a native program.
+lead: The firmware is C on FreeRTOS, for STM32 and nRF52840 microcontrollers and as a native program.
 order: 2
 summary: How the firmware loads and runs blocks, its module descriptions, the simulation and the control protocol.
 ---
@@ -44,6 +44,17 @@ module sub_f {
 ```
 
 Peripheral drivers and chip families have descriptions too. See the [module description format](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/module_description_format.md).
+
+## Chips
+
+| Chip | Status |
+| - | - |
+| STM32F722 | Supported, the primary development platform |
+| STM32F746 | Partial support |
+| nRF52840 | Partial support |
+| STM32F745, F765, F405, F411, F446 | Builds, not run on hardware |
+
+On the nRF52840, control loops, servo output, digital inputs and outputs, the log and the disk over USB work. Receivers, motion sensors, SD cards and DShot do not work there yet. The [firmware documentation](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/index.md) has the current list.
 
 ## Build and test the firmware
 

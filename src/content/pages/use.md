@@ -19,7 +19,7 @@ components: [nfdevice, quadcopter]
 ## What you need
 
 - **A project for your board.** The hardware file of a project assigns the pins of one board, so another board needs another hardware file. The [example projects](https://github.com/nodeflight/nodeflight-tools/blob/main/tests/fixtures/examples/README.md) are for development boards. To make a system of your own, see [Build a control system](/build/).
-- **A development board.** The [firmware documentation](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/index.md) lists the chips and how far each one is supported. The firmware has deployments for two boards, `nucleo-f722ze` and `nucleo-f746zg`. A deployment is the configuration that starts a board.
+- **A development board.** The [firmware documentation](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/index.md) lists the chips and how far each one is supported. The steps below are for two boards, `nucleo-f722ze` and `nucleo-f746zg`. The firmware has a deployment for each, which is the configuration that starts a board. The deployment `nrf52840-dk` runs without an SD card, so these steps do not cover it.
 - **An SD card**, connected to the pins that `boot.nfnet` of the deployment names. The device loads the project from the card.
 - **Two USB connections.** ST-LINK flashes the firmware. The USB port of the chip carries the log, the params and the files.
 - **The host programs `nfutil`, `nfbuild` and `nfdevice`.** There are no downloads. The [README of nodeflight-tools](https://github.com/nodeflight/nodeflight-tools/blob/main/README.md) describes how to build them from source.
@@ -108,22 +108,23 @@ The computation of a flight controller is usually fixed, and you tune its number
 
 These parts are in the firmware:
 
-- **Gyro and accelerometer:** a driver for the MPU-6500 sensor
-- **Receiver:** a module that decodes the F.Port protocol
+- **Gyro and accelerometer:** drivers for the sensors MPU-6500 and MPU-6000. The one for the MPU-6000 has not run on hardware
+- **Receiver:** modules that decode the protocols F.Port and CRSF. The one for CRSF has not been tested with a receiver
+- **Motor output:** DShot 300 and 600. The signal has been checked on a development board, but not with an ESC or a motor
 - **Servo output:** the pulse signal that servos use
 - **Recording and tuning:** the recorder and the params of the sections above
 
 ### What is missing
 
 - A block for PID control
-- Motor output to ESCs, such as DShot
+- A test of the motor output with ESCs and motors
 - Attitude estimation, which works out the angle of the drone from its sensors
 - Arming and failsafe handling
 - A quadcopter project to load
-- Support for a flight controller board. Current work uses development boards
+- A flight controller board that runs. The firmware has a deployment for the Holybro Kakute F7 HDV, which builds but has not run on that board
 
 Speed that suits a quadcopter is a design goal of the firmware. No flight has confirmed it.
 
 ### Follow the progress
 
-Watch [nodeflight-fw](https://github.com/nodeflight/nodeflight-fw) on GitHub, which has the sensor, receiver and servo modules, or ask in its [issues](https://github.com/nodeflight/nodeflight-fw/issues). The table [State of the parts](/internals/#state-of-the-parts) shows what is available.
+Watch [nodeflight-fw](https://github.com/nodeflight/nodeflight-fw) on GitHub, which has the sensor, receiver and motor modules, or ask in its [issues](https://github.com/nodeflight/nodeflight-fw/issues). The table [State of the parts](/internals/#state-of-the-parts) shows what is available.

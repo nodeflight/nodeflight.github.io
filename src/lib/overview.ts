@@ -117,7 +117,7 @@ const wide: Layout = {
   labels: [
     { x: 914, y: 297, text: "netlists, params" },
     { x: 916, y: 355, text: "log, recordings" },
-    { x: 950, y: 474, text: "flash over ST-LINK" },
+    { x: 950, y: 474, text: "flash over debug probe" },
   ],
 };
 
@@ -197,7 +197,7 @@ const narrow: Layout = {
   labels: [
     { x: 92, y: 692, text: "netlists, params" },
     { x: 246, y: 692, text: "log, recordings" },
-    { x: 250, y: 830, text: "flash over ST-LINK" },
+    { x: 250, y: 830, text: "flash over debug probe" },
   ],
 };
 
