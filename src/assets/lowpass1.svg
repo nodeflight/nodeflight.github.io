@@ -6,8 +6,8 @@
 <path d="M104 50.75h112v3h-112z" fill="#1f5fa8"><title>schedule loop</title></path>
 <text x="154.39" y="67.13" font-size="12" text-anchor="end">err</text>
 <text x="160.39" y="67.13" font-size="9" text-anchor="start">sub_f</text>
-<text x="103.6" y="73.15" font-size="9" text-anchor="start">in_1</text>
-<text x="160" y="84.51" font-size="9" text-anchor="middle">in_2</text>
+<text x="103.6" y="73.15" font-size="9" text-anchor="start">pos</text>
+<text x="160" y="84.51" font-size="9" text-anchor="middle">neg</text>
 <text x="216.4" y="73.15" font-size="9" text-anchor="end">out</text>
 <rect x="420" y="50" width="120" height="40" fill="#ffffff" stroke="#333333" rx="4" stroke-width="1.5"><title>int: module int_f, schedule loop</title></rect>
 <path d="M424 50.75h112v3h-112z" fill="#1f5fa8"><title>schedule loop</title></path>
@@ -19,8 +19,8 @@
 <path d="M264 50.75h112v3h-112z" fill="#1f5fa8"><title>schedule loop</title></path>
 <text x="317.87" y="68.2" font-size="12" text-anchor="end">rate</text>
 <text x="323.87" y="68.2" font-size="9" text-anchor="start">mul_f</text>
-<text x="320" y="80.65" font-size="9" text-anchor="middle">in_2 = gain</text>
-<text x="263.6" y="73.15" font-size="9" text-anchor="start">in_1</text>
+<text x="320" y="80.65" font-size="9" text-anchor="middle">b = gain</text>
+<text x="263.6" y="73.15" font-size="9" text-anchor="start">a</text>
 <text x="376.4" y="73.15" font-size="9" text-anchor="end">out</text>
 <rect x="620" y="60" width="30" height="20" fill="#eeeeee" stroke="#333333" rx="10" stroke-width="1.5"/>
 <text x="635" y="73.15" font-size="9" text-anchor="middle">out</text>

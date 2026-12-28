@@ -28,10 +28,9 @@ Deployment works from the command line. The steps below follow the documentation
 
 ## Flash the board
 
-The newest firmware has other names for the inputs of some modules, and the example projects do not use these names yet. Use the firmware commit `c349323`, which fits them. In a checkout of `nodeflight-fw`, select that commit and fetch the submodules, then build the firmware and flash it:
+In a checkout of `nodeflight-fw`, fetch the submodules, then build the firmware and flash it:
 
 ```sh
-git checkout c349323
 git submodule update --init
 ./tools/deploy.sh deployments/nucleo-f722ze
 ```

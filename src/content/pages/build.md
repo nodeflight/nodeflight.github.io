@@ -111,9 +111,9 @@ Zoom in on the filter, on the right of the graph:
 
 The gain of the filter is a param. A higher gain makes the filter follow its input faster.
 
-1. Click the block `lp_rate`. The inspector shows that its input `in_2` takes the param `lp_gain`.
+1. Click the block `lp_rate`. The inspector shows that its input `b` takes the param `lp_gain`.
 2. Click an empty place in the graph. The inspector now shows the graph, with its params.
-3. Drag the left edge of the inspector until you can read the names of the params.
+3. Drag the left edge of the inspector to the left, so that its fields have more room.
 4. Click `lp_gain` to open it.
 5. In the field **Value**, replace `10.0` with `20.0` and press `Enter`.
 
@@ -153,8 +153,8 @@ The new block multiplies its two inputs. It is selected, so the inspector shows 
 <figure class="shot">
 <div role="group" aria-label="Screenshot of the new block" tabindex="0">
 
-![The block scale is selected in the graph. In the inspector, its schedule is fast, and the inputs in_1 and in_2 are marked as missing.](../../assets/guide/block-light.png)
-![The block scale is selected in the graph. In the inspector, its schedule is fast, and the inputs in_1 and in_2 are marked as missing.](../../assets/guide/block-dark.png)
+![The block scale is selected in the graph. In the inspector, its schedule is fast, and the inputs a and b are marked as missing.](../../assets/guide/block-light.png)
+![The block scale is selected in the graph. In the inspector, its schedule is fast, and the inputs a and b are marked as missing.](../../assets/guide/block-dark.png)
 
 </div>
 </figure>
@@ -163,13 +163,13 @@ An orange frame marks a field that still needs a value. Here, these are the two 
 
 ## 6. Draw a wire
 
-Drag from the port `out` of `lp` to the port `in_1` of `scale`. Circles mark the ports that accept the wire. A drop on any other port changes nothing.
+Drag from the port `out` of `lp` to the port `a` of `scale`. Circles mark the ports that accept the wire. A drop on any other port changes nothing.
 
 <figure class="shot">
 <div role="group" aria-label="Screenshot of the new wire" tabindex="0">
 
-![A blue wire goes from the output of lp to the input in_1 of scale. Circles mark in_1, in_2 and the input of filt.](../../assets/guide/wire-light.png)
-![A blue wire goes from the output of lp to the input in_1 of scale. Circles mark in_1, in_2 and the input of filt.](../../assets/guide/wire-dark.png)
+![A blue wire goes from the output of lp to the input a of scale. Circles mark a, b and the input of filt.](../../assets/guide/wire-light.png)
+![A blue wire goes from the output of lp to the input a of scale. Circles mark a, b and the input of filt.](../../assets/guide/wire-dark.png)
 
 </div>
 </figure>
@@ -178,13 +178,13 @@ An output can feed many inputs, but an input takes one wire. To remove a wire, c
 
 ## 7. Solve a problem
 
-The panel **Problems** has one error left: `Missing input in_2 of scale`.
+The panel **Problems** has one error left: `Missing input b of scale`.
 
 <figure class="shot">
 <div role="group" aria-label="Screenshot of the problem" tabindex="0">
 
-![The input in_2 of the block scale has no wire. The panel Problems shows the error: Missing input in_2 of scale.](../../assets/guide/problem-light.png)
-![The input in_2 of the block scale has no wire. The panel Problems shows the error: Missing input in_2 of scale.](../../assets/guide/problem-dark.png)
+![The input b of the block scale has no wire. The panel Problems shows the error: Missing input b of scale.](../../assets/guide/problem-light.png)
+![The input b of the block scale has no wire. The panel Problems shows the error: Missing input b of scale.](../../assets/guide/problem-dark.png)
 
 </div>
 </figure>
@@ -194,7 +194,7 @@ An input takes a wire or a param. With a param, you can tune the gain later:
 1. Click an empty place in the graph, then **Add param** in the inspector.
 2. In the field **Name** of the new param, enter `scale_gain`.
 3. In the field **Default**, enter `2.0`.
-4. Click the block `scale`. For **in_2**, choose `param scale_gain`.
+4. Click the block `scale`. For **b**, choose `param scale_gain`.
 
 <figure class="shot narrow">
 <div>
@@ -205,7 +205,7 @@ An input takes a wire or a param. With a param, you can tune the gain later:
 </div>
 </figure>
 
-The error goes away, and the block shows `in_2 = scale_gain`.
+The error goes away, and the block shows `b = scale_gain`.
 
 ## 8. Log the result
 
@@ -229,6 +229,17 @@ The block `print_f` writes a value to the log of the board.
 The status bar shows `0 errors, 2 warnings`. Each warning is about a log block that reads only 100 of the 1000 values per second. In such a log, a fast signal can look like a slow one. The sine wave of 1 Hz is slow enough, so you can leave the warnings.
 
 Press `Ctrl+S` to save. The diagram is complete.
+
+## Blocks for hardware and motors
+
+The example has no motor. In a project with one, the editor shows more:
+
+- **A question before you add a block.** Some modules have a warning, such as one that lets motors start without an arming sequence. The editor shows the warning, and adds the block only when you select **Add**.
+- **A triangle with an exclamation mark.** It marks dangerous modules in the catalog, in the graph and in the inspector.
+- **A dashed magenta wire.** It carries a permit for motors. The module `arming_gate` makes a permit from switches.
+- **An error for a peripheral that is used twice.** A peripheral of the chip, such as a timer, can have one user.
+
+These signs do not make a system safe. Arming has passed unit tests only, and has not been tried on a board or with a motor. See [Arming](/internals/firmware/#arming) for how it works, and [Blocks with a warning](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/nfgui.md#blocks-with-a-warning) for the details in the editor.
 
 ## Run it on a board
 

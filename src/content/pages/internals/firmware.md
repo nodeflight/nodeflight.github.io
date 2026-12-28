@@ -64,7 +64,7 @@ The [firmware documentation](https://github.com/nodeflight/nodeflight-fw/blob/ma
 
 ## Arming
 
-A module can hold back an output that can hurt, such as a motor, until it gets a permit. A permit expires 200 ms after its issue, so the output also stops when the module that issues it stops. The DShot modules need such a permit. Configurations with DShot from before this change have to be adapted.
+A module can hold back an output that can hurt, such as a motor, until it gets a permit. A permit expires 200 ms after its issue, so the output also stops when the module that issues it stops. When the schedule of the module `arming_gate` has not run for 200 ms, the whole sequence of the switches is needed again. The DShot modules need such a permit. Configurations with DShot from before this change have to be adapted.
 
 Arming has passed unit tests only. It has not been tried on a board or with a motor, and is no guarantee of safety. The section [Arming](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/configuration.md#arming) describes the modules and the sequence of the switches.
 

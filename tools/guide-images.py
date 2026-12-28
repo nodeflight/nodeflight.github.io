@@ -254,7 +254,7 @@ def perform(editor):
     editor.move(EMPTY)
     editor.shoot("read", 242, 280, 910, 590)
 
-    # 4. Change a value. The wider inspector shows the names of the params.
+    # 4. Change a value. The wider inspector has more room for its fields.
     editor.click((609, 333))
     editor.click(EMPTY)
     editor.drag((926, 400), (780, 400))
@@ -352,7 +352,7 @@ def promised(before):
             "name": "scale",
             "module": "mul_f",
             "arg": {"schedule": "fast"},
-            "input": {"in_1": {"from": "lp.out"}, "in_2": {"param": "scale_gain"}},
+            "input": {"a": {"from": "lp.out"}, "b": {"param": "scale_gain"}},
         },
         {
             "name": "result",

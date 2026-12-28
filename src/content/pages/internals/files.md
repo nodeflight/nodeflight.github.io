@@ -45,8 +45,8 @@ A graph is a text file. This is the block `rate`, with its position in the drawi
 block rate module=mul_f {
     at 260 50
     arg schedule=loop
-    input in_1 from="err.out"
-    input in_2 param=gain
+    input a from="err.out"
+    input b param=gain
 }
 ```
 
@@ -54,8 +54,8 @@ The project [bench-lib](https://github.com/nodeflight/nodeflight-tools/blob/main
 
 ```text
 #@ origin nf-wave/lowpass1.nfgraph block=err instance=lp
-#@ feedback in_2 lp/int.out
-#@ rate in_1 gen/add.out slow 100 fast 1000
+#@ feedback neg lp/int.out
+#@ rate pos gen/add.out slow 100 fast 1000
 mod lp/err sub_f fast gen/add.out lp/int.out
 #@ origin nf-wave/lowpass1.nfgraph block=rate instance=lp
 mod lp/rate mul_f fast lp/err.out @lp/gain
