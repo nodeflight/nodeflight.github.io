@@ -231,7 +231,7 @@ The block `print_f` writes a value to the log of the board.
 </div>
 </figure>
 
-The status bar shows `0 errors, 2 warnings`. Each warning is about a log block that reads only 100 of the 1000 values per second. In such a log, a fast signal can look like a slow one. The sine wave of 1 Hz is slow enough, so you can leave the warnings.
+The status bar shows `No problems`. The panel **Problems** still lists infos, which need no change. Two of them are about the log blocks `filt` and `result`, which read only 100 of the 1000 values per second. In such a log, a fast signal can look like a slow one. The sine wave of 1 Hz is slow enough.
 
 Press `Ctrl+S` to save. The diagram is complete.
 
@@ -255,7 +255,7 @@ rm -rf ../bench/build
 target/release/nfbuild ../bench/bench.nfproj --out ../bench/build
 ```
 
-The command repeats the two warnings and writes its output to the directory `build` of the project. The example is made for the development board NUCLEO-F746ZG. To flash the board, deploy the project, read the log and tune `scale_gain` while it runs, continue with [Using NodeFlight](/use/).
+The command prints the same infos and writes its output to the directory `build` of the project. The example is made for the development board NUCLEO-F746ZG. To flash the board, deploy the project, read the log and tune `scale_gain` while it runs, continue with [Using NodeFlight](/use/).
 
 ## Next steps
 
