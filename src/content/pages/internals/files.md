@@ -96,7 +96,7 @@ The same input gives the same bytes. `nfutil` also formats files, prints the dif
 
 A [scenario](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/formats/nfscen.md) describes a test in simulated time: the inputs of a graph, the signals to record, and limits on them. `nfutil check` checks a scenario file. The scenario can test one graph by itself, without the rest of the project. The example [loop-sim](https://github.com/nodeflight/nodeflight-tools/blob/main/tests/fixtures/examples/loop-sim/scenarios/loop.nfscen) tests a control loop.
 
-[`nfsim`](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/nfsim.md) runs scenarios. It builds the test bench around the graph, records the signals, checks them against the limits, and writes a report as text and JSON. The limits cover the range, the settling and the overshoot of a signal. The exit code tells a CI job whether every check passed.
+[`nfsim`](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/nfsim.md) runs scenarios. It builds the test bench around the graph, records the signals, checks them against the limits, and writes a report as text and JSON. For a number, the limits cover the range, the settling and the overshoot. For a bool, such as a switch, they cover the value and the times of its changes. The exit code tells a CI job whether every check passed.
 
 `nfsim` needs Linux, the native firmware built from `nodeflight-fw`, and the catalog of that same build. There are no downloads of either program.
 

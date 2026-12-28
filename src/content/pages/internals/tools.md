@@ -56,6 +56,8 @@ nfutil edit --dry-run bench.nfproj commands.json
 
 Two settings limit the client, and the lower one applies: the option `--access` of the server, and the [`ai` node](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/formats/nfproj.md#ai-access) of the project file, with a level for each file. Without the `ai` node, a client has no access.
 
+The `ai` node can also lock a file to the content that you accepted. `nfbuild` fails when the file differs from it. After a change that you have looked at, [`nfutil lock`](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/nfutil.md#lock) updates the lock. `nfmcp` has no such command.
+
 ## Terminology
 
 The [terminology](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/terminology.md) defines the words of the host tools, such as project, graph, stage and param, and names their counterparts in a netlist.
