@@ -65,15 +65,15 @@ const useCases = defineCollection({
   }),
 });
 
-const internals = defineCollection({
-  loader: glob({ base: "src/content/pages/internals", pattern: "*.md" }),
+const subpages = defineCollection({
+  loader: glob({ base: "src/content/pages", pattern: "{use,internals}/*.md" }),
   schema: z.strictObject({
     ...article,
-    // Position in the submenu and in the list of /internals/.
+    // Position in the submenu, and in the list of /internals/.
     order: z.int(),
     // Line below the title in the list of /internals/.
     summary: z.string(),
   }),
 });
 
-export const collections = { repositories, status, home, useCases, internals };
+export const collections = { repositories, status, home, useCases, subpages };

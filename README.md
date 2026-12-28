@@ -34,11 +34,12 @@ The cards, the status table and the overview diagram read `status.yaml`. Only co
 | - | - |
 | `/` | `src/content/pages/home.md` |
 | `/use/` | `src/content/pages/use.md` |
+| `/use/<page>/` | `src/content/pages/use/<page>.md` |
 | `/build/` | `src/content/pages/build.md` |
 | `/internals/` | `src/content/pages/internals.md`, and the sections after it in `src/pages/internals/index.astro` |
 | `/internals/<page>/` | `src/content/pages/internals/<page>.md` |
 
-A new file in `src/content/pages/internals/` becomes a page of its own. Its `order` sets the place in the submenu, and its `summary` is the text in the list of `/internals/`.
+A new file in `src/content/pages/use/` or `src/content/pages/internals/` becomes a page of its own. Its `order` sets the place in the submenu, and its `summary` is the text in the list of `/internals/`.
 
 ## Replace the hero image
 

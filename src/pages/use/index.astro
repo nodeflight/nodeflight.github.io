@@ -1,7 +1,8 @@
 ---
 import { getEntry, render } from "astro:content";
-import Illustration from "../components/Illustration.astro";
-import Page from "../layouts/Page.astro";
+import Illustration from "../../components/Illustration.astro";
+import Submenu from "../../components/Submenu.astro";
+import Page from "../../layouts/Page.astro";
 
 const page = await getEntry("useCases", "use");
 if (!page) throw new Error("[content error]: Missing page use");
@@ -9,6 +10,7 @@ const { Content, headings } = await render(page);
 ---
 
 <Page {...page.data} headings={headings}>
+  <Submenu slot="submenu" section="use" label="Using NodeFlight" />
   <Illustration slot="illustration" name={page.data.illustration} />
   <Content />
 </Page>

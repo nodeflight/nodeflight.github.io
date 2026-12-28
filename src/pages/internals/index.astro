@@ -1,7 +1,7 @@
 ---
 import { getEntry, render } from "astro:content";
 import Illustration from "../../components/Illustration.astro";
-import InternalsMenu from "../../components/InternalsMenu.astro";
+import Submenu from "../../components/Submenu.astro";
 import OverviewDiagram from "../../components/OverviewDiagram.astro";
 import Repositories from "../../components/Repositories.astro";
 import StatusTable from "../../components/StatusTable.astro";
@@ -20,7 +20,7 @@ const problems = section("problems-and-suggestions", "Problems and suggestions")
 ---
 
 <Page {...page.data} headings={[...headings, details, state, repositories, problems]}>
-  <InternalsMenu slot="submenu" />
+  <Submenu slot="submenu" section="internals" label="Under the hood" />
   <Illustration slot="illustration" name={page.data.illustration} />
   <figure slot="full" class="container">
     <OverviewDiagram />

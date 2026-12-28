@@ -1,0 +1,22 @@
+---
+import { render } from "astro:content";
+import Submenu from "../../components/Submenu.astro";
+import Page from "../../layouts/Page.astro";
+import { subpages } from "../../lib/subpages";
+
+export async function getStaticPaths() {
+  return (await subpages("use")).map((entry) => ({
+    params: { page: entry.id.replace("use/", "") },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { title, description, lead } = entry.data;
+const { Content, headings } = await render(entry);
+---
+
+<Page title={title} description={description} lead={lead} headings={headings}>
+  <Submenu slot="submenu" section="use" label="Using NodeFlight" />
+  <Content />
+</Page>

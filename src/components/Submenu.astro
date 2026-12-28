@@ -1,13 +1,21 @@
 ---
-import { subpages, subpageUrl } from "../lib/internals";
+import { subpages, subpageUrl, type Section } from "../lib/subpages";
 
+interface Props {
+  section: Section;
+  label: string;
+}
+const { section, label } = Astro.props;
 const links = [
-  { href: "/internals/", label: "Overview" },
-  ...(await subpages()).map(({ id, data }) => ({ href: subpageUrl(id), label: data.title })),
+  { href: `/${section}/`, label: "Overview" },
+  ...(await subpages(section)).map((entry) => ({
+    href: subpageUrl(entry),
+    label: entry.data.title,
+  })),
 ];
 ---
 
-<nav class="submenu" aria-label="Under the hood">
+<nav class="submenu" aria-label={label}>
   <ul>
     {
       links.map(({ href, label }) => (

@@ -1,15 +1,15 @@
 ---
-import { subpages, subpageUrl } from "../lib/internals";
+import { subpages, subpageUrl } from "../lib/subpages";
 
-const pages = await subpages();
+const pages = await subpages("internals");
 ---
 
 <ul class="subpages">
   {
-    pages.map(({ id, data }) => (
+    pages.map((entry) => (
       <li>
-        <a href={subpageUrl(id)}>{data.title}</a>
-        <p>{data.summary}</p>
+        <a href={subpageUrl(entry)}>{entry.data.title}</a>
+        <p>{entry.data.summary}</p>
       </li>
     ))
   }

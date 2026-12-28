@@ -1,11 +1,14 @@
 ---
 import { render } from "astro:content";
-import InternalsMenu from "../../components/InternalsMenu.astro";
+import Submenu from "../../components/Submenu.astro";
 import Page from "../../layouts/Page.astro";
-import { subpages } from "../../lib/internals";
+import { subpages } from "../../lib/subpages";
 
 export async function getStaticPaths() {
-  return (await subpages()).map((entry) => ({ params: { page: entry.id }, props: { entry } }));
+  return (await subpages("internals")).map((entry) => ({
+    params: { page: entry.id.replace("internals/", "") },
+    props: { entry },
+  }));
 }
 
 const { entry } = Astro.props;
@@ -14,6 +17,6 @@ const { Content, headings } = await render(entry);
 ---
 
 <Page title={title} description={description} lead={lead} headings={headings}>
-  <InternalsMenu slot="submenu" />
+  <Submenu slot="submenu" section="internals" label="Under the hood" />
   <Content />
 </Page>
