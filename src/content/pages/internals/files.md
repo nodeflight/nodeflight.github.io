@@ -15,7 +15,7 @@ summary: What a project consists of, how a graph becomes a netlist, and the tool
 | [`.nfhw`](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/formats/nfhw.md) | Hardware: the peripherals with their pins and DMA streams |
 | [`.nfvars`](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/formats/nfvars.md) | Values of params, in place of their defaults |
 | [`.nflib`](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/formats/nflib.md) | A library: graphs that several projects share |
-| [`catalog/`](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/formats/nfcat.md) | Copy of the descriptions of one firmware build: modules, peripherals, chip and board |
+| [`catalog/`](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/formats/nfcat.md) | Copy of the descriptions of one firmware build: modules with their symbols, peripherals, chip and board |
 | [`.nfscen`](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/formats/nfscen.md) | A scenario: a test of a graph in simulated time |
 
 These files, apart from the netlists in the catalog, are written in a subset of the document language KDL. The compiler writes two more kinds: [netlists](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/configuration.md), `.nfnet`, and the [manifest](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/formats/nfman.md), `main.nfman`, with the checksums of the inputs and outputs.
@@ -29,7 +29,7 @@ A first-order low-pass filter is a small control loop. It compares the input wit
 <figure class="wide">
 <div class="scroll" role="group" aria-label="Diagram of the low-pass filter" tabindex="0">
 
-![Block diagram: the input goes through the blocks err, rate and int to the output. A feedback wire leads from the output of int back to err.](../../../assets/lowpass1.svg)
+![Block diagram: the input goes through err, a circle with a plus and a minus sign, rate, a triangle with the param gain, and int, a box with an integral sign, to the output. A feedback wire leads from the output of int back to the minus sign of err.](../../../assets/lowpass1.svg)
 
 </div>
 <figcaption>

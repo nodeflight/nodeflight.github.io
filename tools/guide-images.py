@@ -285,7 +285,7 @@ def perform(editor):
     editor.shoot("block", 480, 36, 1200, 448)
 
     # 6. Draw a wire
-    editor.press((450, 251), (494, 339))
+    editor.press((403, 248), (529, 354))
     editor.shoot("wire", 242, 200, 780, 420)
     editor.release()
 
@@ -299,18 +299,18 @@ def perform(editor):
     editor.fill((1000, 506), "2.0")
     editor.move(EMPTY)
     editor.shoot("param", 782, 256, 1200, 660)
-    editor.click((545, 330))
+    editor.click((545, 355))
     editor.choose((1000, 383), (950, 554))
     editor.settle()
 
     # 8. Log the result
     editor.type(SEARCH, "print")
-    editor.drag(FOUND, (700, 340))
+    editor.drag(FOUND, (700, 356))
     editor.settle()
     editor.fill((1000, 189), "result")
     editor.choose((1000, 322), (914, 397))
     editor.fill((1000, 361), "10")
-    editor.drag((595, 339), (648, 339))
+    editor.drag((597, 354), (648, 354))
     editor.move(EMPTY)
     editor.shoot("result", 480, 36, 1200, 586)
     editor.click(EMPTY)

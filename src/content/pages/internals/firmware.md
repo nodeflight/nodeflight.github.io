@@ -44,6 +44,8 @@ module sub_f {
 }
 ```
 
+`symbol` names the shape that a diagram shows for the module. The shapes are in a [symbol file](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/symbol_format.md) beside the description, and are not part of the firmware on the chip.
+
 Peripheral drivers and chip families have descriptions too. See the [module description format](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/module_description_format.md).
 
 ## Chips

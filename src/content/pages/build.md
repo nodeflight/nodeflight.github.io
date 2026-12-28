@@ -94,15 +94,16 @@ Zoom in on the filter, on the right of the graph:
 <figure class="shot">
 <div role="group" aria-label="Screenshot of the filter" tabindex="0">
 
-![The filter in the graph. Solid blue bars mark blocks of the schedule fast at 1000 Hz, dashed orange bars those of slow at 100 Hz. A wire leads from the output of lp back to lp_err, with a badge for the value of the previous run at its end.](../../assets/guide/read-light.png)
-![The filter in the graph. Solid blue bars mark blocks of the schedule fast at 1000 Hz, dashed orange bars those of slow at 100 Hz. A wire leads from the output of lp back to lp_err, with a badge for the value of the previous run at its end.](../../assets/guide/read-dark.png)
+![The filter in the graph. Solid blue bars and dots mark blocks of the schedule fast at 1000 Hz, dashed orange bars and rings those of slow at 100 Hz. A wire leads from the output of lp back to lp_err, with a badge for the value of the previous run at its end.](../../assets/guide/read-light.png)
+![The filter in the graph. Solid blue bars and dots mark blocks of the schedule fast at 1000 Hz, dashed orange bars and rings those of slow at 100 Hz. A wire leads from the output of lp back to lp_err, with a badge for the value of the previous run at its end.](../../assets/guide/read-dark.png)
 
 </div>
 </figure>
 
 - Signals go from left to right. `gen` gives the sine wave. The blocks `filt` and `sine` write values to the log.
 - `lp_err`, `lp_rate` and `lp` are the filter. They subtract the output from the input, multiply the difference by a gain, and integrate the result.
-- The bar at the top of a block shows its schedule. The filter runs on `fast`, 1000 times per second. The sine and the log run on `slow`, 100 times per second.
+- Many blocks have a symbol. The circle of `lp_err` has a plus and a minus sign at its inputs, the triangle of `lp_rate` has the gain in it, and `lp` has an integral sign. Other blocks are rectangles with their name.
+- The color shows the schedule of a block, as a bar at its top or a dot beside its symbol. The filter runs on `fast`, 1000 times per second. The sine and the log run on `slow`, 100 times per second.
 - The badge z<sup>-1</sup> marks the feedback. `lp_err` reads the value that `lp` had in the previous run.
 - A diamond marks a wire between two schedules.
 - A label on a wire, such as `1/time`, is its physical quantity. In this example, a wire without a label carries a plain number. To see the quantity of any wire, hold the pointer over it.
@@ -145,7 +146,7 @@ Press `Ctrl+Z` to undo the change, and `Ctrl+Shift+Z` to redo it. Every edit can
 </div>
 </figure>
 
-The new block multiplies its two inputs. It is selected, so the inspector shows its fields:
+The new block multiplies its two inputs. Its symbol is a circle with a multiplication sign. The block is selected, so the inspector shows its fields:
 
 1. In the field **Name**, enter `scale`.
 2. For **schedule**, choose `fast`. The block then runs at the same rate as the filter that it reads from.
@@ -163,7 +164,9 @@ An orange frame marks a field that still needs a value. Here, these are the two 
 
 ## 6. Draw a wire
 
-Drag from the port `out` of `lp` to the port `a` of `scale`. Circles mark the ports that accept the wire. A drop on any other port changes nothing.
+Drag from the port `out`, on the right of `lp`, to the port `a`, on the left of `scale`. A symbol does not show the names of its ports. To see a name, hold the pointer over the port.
+
+While you drag, circles mark the ports that accept the wire. A drop on any other port changes nothing.
 
 <figure class="shot">
 <div role="group" aria-label="Screenshot of the new wire" tabindex="0">
@@ -183,8 +186,8 @@ The panel **Problems** has one error left: `Missing input b of scale`.
 <figure class="shot">
 <div role="group" aria-label="Screenshot of the problem" tabindex="0">
 
-![The input b of the block scale has no wire. The panel Problems shows the error: Missing input b of scale.](../../assets/guide/problem-light.png)
-![The input b of the block scale has no wire. The panel Problems shows the error: Missing input b of scale.](../../assets/guide/problem-dark.png)
+![The input b, at the bottom of the block scale, has no wire. The panel Problems shows the error: Missing input b of scale.](../../assets/guide/problem-light.png)
+![The input b, at the bottom of the block scale, has no wire. The panel Problems shows the error: Missing input b of scale.](../../assets/guide/problem-dark.png)
 
 </div>
 </figure>
@@ -205,7 +208,7 @@ An input takes a wire or a param. With a param, you can tune the gain later:
 </div>
 </figure>
 
-The error goes away, and the block shows `b = scale_gain`.
+The error goes away. The block is now a triangle, the symbol of a gain, with the name of the param in it.
 
 ## 8. Log the result
 
@@ -215,7 +218,7 @@ The block `print_f` writes a value to the log of the board.
 2. In the field **Name**, enter `result`.
 3. For **schedule**, choose `slow`.
 4. In the field **every**, enter `10`. The block then logs every tenth run, which is 10 lines per second.
-5. Drag a wire from the port `out` of `scale` to the port `in` of `result`.
+5. Drag a wire from the port `out`, at the tip of `scale`, to the port `in` of `result`.
 
 <figure class="shot">
 <div role="group" aria-label="Screenshot of the block result" tabindex="0">
