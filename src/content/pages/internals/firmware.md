@@ -66,7 +66,7 @@ The [firmware documentation](https://github.com/nodeflight/nodeflight-fw/blob/ma
 
 A module can hold back an output that can hurt, such as a motor, until it gets a permit. A permit expires 200 ms after its issue, so the output also stops when the module that issues it stops. When the schedule of the module `arming_gate` has not run for 200 ms, the whole sequence of the switches is needed again. The DShot modules need such a permit. Configurations with DShot from before this change have to be adapted.
 
-Arming has passed unit tests only. It has not been tried on a board or with a motor, and is no guarantee of safety. The section [Arming](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/configuration.md#arming) describes the modules and the sequence of the switches.
+Arming has passed unit tests and a trial on one board without an ESC or a motor. The trial covered the switch sequence of `arming_gate`, and the stop after a disarm and after the schedule of the gate stops. Arming has not been tried with a motor, and is no guarantee of safety. The section [Arming](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/configuration.md#arming) describes the modules and the sequence of the switches.
 
 The host tools know permits as a [type of their own](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/formats/descriptions.md#type-arming). They reject a wire from another type to an arming input and name the module that belongs between them. They warn about modules that issue permits without the sequence, such as `arming_always`.
 
