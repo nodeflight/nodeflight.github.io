@@ -6,8 +6,8 @@ notice: Early development. Parts of the platform run today, others are planned.
 hero:
   light: ../../assets/editor-hero-light.png
   dark: ../../assets/editor-hero-dark.png
-  alt: Editor window with a diagram in which a sine generator feeds a low-pass filter. The catalog of blocks is on the left, the fields of the selected filter are on the right, and a list of problems is below.
-  caption: The graphical editor, in development, with an example project. The low-pass filter is selected.
+  alt: Editor window with the diagram of a low-pass filter as a control loop. A circle subtracts the output from the input, a triangle multiplies by a gain, and a block with an integral sign gives the output, which goes back to the circle. The catalog of blocks is on the left, the fields of the selected gain are on the right, and a list of problems is below.
+  caption: The graphical editor, in development, with an example project. The diagram is a low-pass filter, and its gain is selected.
 chain:
   diagram: Blocks and wires describe the control system.
   netlist: The compiler writes the diagram as a list of blocks and connections.

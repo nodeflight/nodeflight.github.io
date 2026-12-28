@@ -55,7 +55,8 @@ Peripheral drivers and chip families have descriptions too. See the [module desc
 | STM32F722 | Supported, the primary development platform |
 | STM32F746 | Partial support |
 | nRF52840 | Partial support |
-| STM32F745, F765, F405, F411, F446 | Builds, not run on hardware |
+| STM32F745 | Starts on one board, with USB, the control protocol and the log. The rest is not tested |
+| STM32F765, F405, F411, F446 | Builds, not run on hardware |
 | RP2350A, RP2354B | Builds, not run on hardware |
 
 On the nRF52840, control loops, servo output, digital inputs and outputs, the log and the disk over USB work. Receivers, motion sensors, SD cards and DShot do not work there yet.

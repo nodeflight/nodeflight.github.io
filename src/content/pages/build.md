@@ -137,6 +137,8 @@ Press `Ctrl+Z` to undo the change, and `Ctrl+Shift+Z` to redo it. Every edit can
 2. Open the tab **Catalog** and type `mul` in the search field.
 3. Drag `mul_f` to the empty place.
 
+The two buttons beside the search field show the catalog as a list or as blocks with their symbols.
+
 <figure class="shot">
 <div role="group" aria-label="Screenshot of the drag from the catalog" tabindex="0">
 
@@ -258,6 +260,7 @@ The command repeats the two warnings and writes its output to the directory `bui
 ## Next steps
 
 - Draw a filter of your own: **New graph** in the panel Project adds an empty graph, which you can then use as a block from the catalog.
+- Show a value in its block, such as the gain of `scale`: select the box between the name and the field in the inspector.
 - Copy blocks with `Ctrl+C` and `Ctrl+V`, or move them with `Ctrl+X` and `Ctrl+V`, and turn a selection into a graph of its own with **Create subsystem** in the context menu.
 - Share graphs between projects. A [library](https://github.com/nodeflight/nodeflight-tools/tree/main/tests/fixtures/examples/nf-wave) holds graphs, such as a filter, and a project that uses it has them in its catalog.
 - Look up every key and action in the [reference of the editor](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/nfgui.md).
