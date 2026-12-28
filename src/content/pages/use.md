@@ -110,7 +110,7 @@ These parts are in the firmware:
 
 - **Gyro and accelerometer:** drivers for the sensors MPU-6500 and MPU-6000. The one for the MPU-6000 has not run on hardware
 - **Receiver:** modules that decode the protocols F.Port and CRSF. The one for CRSF has not been tested with a receiver
-- **Motor output:** DShot 300 and 600. The signal has been checked on a development board, but not with an ESC or a motor
+- **Motor output:** DShot 300 and 600. The signal has been checked on a development board, but not with an ESC or a motor. The ESC has to stop the motor by itself when the signal ends, see [Failsafe of the ESC](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/configuration.md#failsafe-of-the-esc)
 - **Arming:** modules that give the motor output a permit to run, which expires after a short time. They have passed unit tests, and the switch sequence a trial on one board without an ESC or a motor. They have not been tried with a motor. See [Arming](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/configuration.md#arming)
 - **Servo output:** the pulse signal that servos use
 - **Recording and tuning:** the recorder and the params of the sections above
