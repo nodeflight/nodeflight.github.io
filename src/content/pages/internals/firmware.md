@@ -19,6 +19,8 @@ The firmware contains no application. At start, it reads a netlist and creates e
 | Schedule | A FreeRTOS task that runs its modules in order, created by a `sch` line |
 | Link | A pointer from a module input to a module output |
 
+Loading stops at the first line that the firmware rejects, and the log names the line and the reason. The stages that have started before keep running. The same holds for a netlist that needs more memory than the chip has left: the log then gives the size that did not fit and the memory left. When an earlier stage has started the control protocol or USB, you can write a smaller netlist over them, which loads at the next start. See [Errors](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/configuration.md#errors).
+
 [Module structure](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/module_structure.md) covers the declarations and how the parts interact. [Configuration](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/configuration.md) defines the netlist and the boot sequence.
 
 ## Descriptions beside the code
