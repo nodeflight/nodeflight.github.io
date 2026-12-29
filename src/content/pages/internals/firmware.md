@@ -92,9 +92,9 @@ The host tools know permits as a [type of their own](https://github.com/nodeflig
 
 ## Build and test the firmware
 
-The build uses the Lead Build System and ninja. `configure.sh` downloads the Arm toolchain. [Compilation and installation](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/install.md) lists the required programs, the targets, the deployments and the unit tests.
+The build runs on Linux on x86_64, and uses the Lead Build System and ninja. `configure.sh` downloads the Arm toolchain. [Compilation and installation](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/install.md) lists the required programs, the targets, the deployments and the unit tests.
 
-The native target builds the firmware as a Linux program. It needs no board.
+The native target builds the firmware as a Linux program. It needs no board, and writes its log to the standard output.
 
 ## Simulation
 

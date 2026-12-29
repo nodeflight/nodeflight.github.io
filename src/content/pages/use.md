@@ -35,13 +35,14 @@ git submodule update --init
 ./tools/deploy.sh deployments/nucleo-f722ze
 ```
 
-[Compilation and installation](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/install.md) lists the programs that the build requires. The board needs this step once. Later versions of the firmware can go over the USB port of the chip, see [Update the firmware](/use/update/).
+[Compilation and installation](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/install.md) lists the programs that the build requires. The build runs on Linux on x86_64. The board needs this step once. Later versions of the firmware can go over the USB port of the chip, see [Update the firmware](/use/update/).
 
 ## Compile the project
 
-The catalog describes the modules, pins and peripherals of one firmware build. Create it in the checkout of `nodeflight-fw`:
+The catalog describes the modules, pins and peripherals of one firmware build. `deploy.sh` has created it together with the firmware, in `out/nucleo-f722ze/catalog`. Without a board, create only the catalog in the checkout of `nodeflight-fw`:
 
 ```sh
+./configure.sh
 ninja out/nucleo-f722ze/catalog/catalog.nfcat
 ```
 
