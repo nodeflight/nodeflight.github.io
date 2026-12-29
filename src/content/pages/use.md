@@ -128,7 +128,7 @@ These parts are in the firmware:
 - Attitude estimation, which works out the angle of the drone from its sensors
 - Failsafe handling for a drone
 - A quadcopter project to load
-- A flight controller board that is tested as a whole. On the Holybro Kakute F7 HDV, the firmware starts with USB, the control protocol and the log. The motion sensor, the motor outputs and the SD card of that board have not been tested
+- A flight controller board that is tested as a whole. On the Holybro Kakute F7 HDV, the firmware starts with USB, the control protocol and the log. The motion sensor, the motor outputs and writing to the SD card have not been tested on that board
 
 Speed that suits a quadcopter is a design goal of the firmware. No flight has confirmed it.
 

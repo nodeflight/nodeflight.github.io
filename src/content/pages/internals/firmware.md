@@ -55,11 +55,11 @@ Peripheral drivers and chip families have descriptions too. See the [module desc
 | STM32F722 | Supported, the primary development platform |
 | STM32F746 | Partial support |
 | nRF52840 | Partial support |
-| STM32F745 | Starts on one board, with USB, the control protocol and the log. The rest is not tested |
+| STM32F745 | Partial support. The motion sensor, the motor outputs and writing to the SD card are not tested |
 | STM32F765, F405, F411, F446 | Builds, not run on hardware |
 | RP2350A, RP2354B | Builds, not run on hardware |
 
-On the nRF52840, control loops, servo output, digital inputs and outputs, the log and the disk over USB work. Receivers, motion sensors, SD cards and DShot do not work there yet.
+On the nRF52840, control loops, servo output, digital inputs and outputs, the log and the disk over USB work. One of its two serial ports can receive. The module for CRSF receivers runs on it, tested with generated frames and not with a receiver. F.Port receivers, motion sensors, SD cards and DShot do not work there yet.
 
 The RP2350A is the chip of the Raspberry Pi Pico 2. The firmware has a deployment for that board, with a [board test](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/pico2.md#board-test) that has not been run yet.
 

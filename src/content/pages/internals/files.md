@@ -11,7 +11,7 @@ summary: What a project consists of, how a graph becomes a netlist, and the tool
 | File | Content |
 | - | - |
 | [`.nfproj`](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/formats/nfproj.md) | The project: names the other files that a build reads, and the directory on the device |
-| [`.nfgraph`](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/formats/nfgraph.md) | One graph: blocks, wires, params and the layout of the drawing |
+| [`.nfgraph`](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/formats/nfgraph.md) | One graph: blocks, wires, labels, params and the layout of the drawing |
 | [`.nfhw`](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/formats/nfhw.md) | Hardware: the peripherals with their pins and DMA streams |
 | [`.nfvars`](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/formats/nfvars.md) | Values of params, in place of their defaults |
 | [`.nflib`](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/formats/nflib.md) | A library: graphs that several projects share |
@@ -73,6 +73,8 @@ A wire carries a physical quantity, such as an angle or an angle per time. The d
 
 A module can take any quantity and state how the result follows from it. `int_f` integrates over time: from an input `x`, it gives `x*time`. In the filter above, the input has the quantity `x` and the gain `1/time`. The product is `x/time`, and its integral is `x` again, which `err` can compare with the input.
 
+Angular velocities are in rad/s in every file and on the device. A param can choose Hz or rpm as the [unit](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/formats/descriptions.md#units-of-angular-velocities) in which the tools show and read its value.
+
 Quantities exist in the host tools only. The [module description format](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/module_description_format.md#quantities) defines them.
 
 ## Edit as text
@@ -83,7 +85,7 @@ The graphical editor changes the same files. When another program changes a file
 
 ## Check and compile
 
-[`nfutil check`](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/nfutil.md#check) reports the errors and warnings of a project, and writes nothing. [`nfbuild`](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/nfbuild.md) applies the same checks and writes the netlists:
+[`nfutil check`](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/nfutil.md#check) reports the errors, warnings and infos of a project, and writes nothing. [`nfbuild`](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/nfbuild.md) applies the same checks and writes the netlists:
 
 ```sh
 nfutil check bench.nfproj
@@ -94,7 +96,7 @@ The same input gives the same bytes. `nfutil` also formats files, prints the dif
 
 ## Scenarios
 
-A [scenario](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/formats/nfscen.md) describes a test in simulated time: the inputs of a graph, the signals to record, and limits on them. `nfutil check` checks a scenario file. The scenario can test one graph by itself, without the rest of the project. The example [loop-sim](https://github.com/nodeflight/nodeflight-tools/blob/main/tests/fixtures/examples/loop-sim/scenarios/loop.nfscen) tests a control loop.
+A [scenario](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/formats/nfscen.md) describes a test in simulated time: the inputs of a graph, the signals to record, and limits on them. `nfutil check` checks a scenario file. The scenario can test one graph by itself, without the rest of the project. It can also [pause a schedule](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/formats/nfscen.md#pauses), as when a receiver drops out. The example [loop-sim](https://github.com/nodeflight/nodeflight-tools/blob/main/tests/fixtures/examples/loop-sim/scenarios/loop.nfscen) tests a control loop.
 
 [`nfsim`](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/nfsim.md) runs scenarios. It builds the test bench around the graph, records the signals, checks them against the limits, and writes a report as text and JSON. For a number, the limits cover the range, the settling and the overshoot. For a bool, such as a switch, they cover the value and the times of its changes. The exit code tells a CI job whether every check passed.
 
