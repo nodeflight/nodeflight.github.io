@@ -15,7 +15,7 @@ The repository `nodeflight-tools` holds every host program. The [README](https:/
 | Program | Use |
 | - | - |
 | [`nfbuild`](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/nfbuild.md) | Compile a project |
-| [`nfutil`](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/nfutil.md) | Check, format, compare, edit and draw project files, and convert recordings |
+| [`nfutil`](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/nfutil.md) | Create projects, check, format, compare, edit and draw project files, and convert recordings |
 | [`nfdevice`](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/nfdevice.md) | Deploy to a device, read its log and files, tune params |
 | [`nfgui`](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/nfgui.md) | Edit graphs in a window, and compile the project |
 | [`nfsim`](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/nfsim.md) | Run scenarios in simulated time and check the results |
@@ -54,7 +54,7 @@ nfutil edit --dry-run bench.nfproj commands.json
 
 [`nfmcp`](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/nfmcp.md) is a server for the Model Context Protocol. A client can read one project, edit it, undo its edits and check the build. It cannot deploy to a device.
 
-The graphical editor has the same tools for the project that is open in it, see [AI client](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/nfgui.md#ai-client). The client then works on the diagram that you see, with its unsaved changes. Each edit of the client is a step that you can undo, and only you can save. The access is off until you turn it on in the editor, and ends when the project closes. The server of the editor does not start on Windows. No real AI client has been connected to it yet.
+The graphical editor has the same tools for the project that is open in it, see [AI client](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/nfgui.md#ai-client). The client then works on the diagram that you see, with its unsaved changes. Each edit of the client is a step that you can undo, and only you can save. With [tools for the window](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/nfmcp.md#tools-for-the-window), the client also sees which graphs and panels are open and what you have selected, and can open a graph, select items and open or close a panel. The access is off until you turn it on in the editor, and ends when the project closes. The server of the editor does not start on Windows. No real AI client has been connected to it yet.
 
 **A client reads every input file of the project**, and what it reads goes to the service behind the client. No setting hides a single file. To keep a file from the service, give no client access to the project.
 

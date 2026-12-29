@@ -53,7 +53,7 @@ The first build takes several minutes. It creates the program `nfgui` in `target
 
 ## 2. Open the project
 
-The editor cannot create a project yet, so start from a copy of the example `bench`:
+A new project is empty, so start from a copy of the example `bench`:
 
 ```sh
 cp -r tests/fixtures/examples/bench ../bench
@@ -80,7 +80,7 @@ Click the block `lp`. The window has these parts:
 - **Problems**, at the bottom, lists what the compiler finds. It checks the project after each change.
 - **Variables** and **Changes**, two tabs behind Problems, list the values of all params and the changes that you have not saved.
 
-To choose a light or a dark window, open the menu in the top left corner and select **Theme**.
+To choose a light or a dark window, open the menu in the top left corner and select **Settings**.
 
 ## 3. Read the diagram
 
@@ -260,12 +260,13 @@ The files are the same as those of the program `nfbuild` on the command line. Th
 
 ## Next steps
 
+- Start a project of your own: **New project** in the menu of the window. It needs the catalog of a firmware build for your board, which lists the blocks and the pins that the board has. [Compile the project](/use/#compile-the-project) shows how to make one. For the entries of the dialog, see [New projects](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/nfgui.md#new-projects).
 - Draw a filter of your own: **New graph** in the panel Project adds an empty graph, which you can then use as a block from the catalog.
 - Show a value in its block, such as the gain of `scale`: select the box between the name and the field in the inspector.
 - Give a signal a name with **Replace by label** in the context menu of its wire. The tags of the [label](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/nfgui.md#labels) bring the signal to distant blocks, without long wires across the diagram.
 - Select everything in a graph with `Ctrl+A`. Copy blocks with `Ctrl+C` and `Ctrl+V`, or move them with `Ctrl+X` and `Ctrl+V`, and turn a selection into a graph of its own with **Create subsystem** in the context menu.
 - Share graphs between projects. A [library](https://github.com/nodeflight/nodeflight-tools/tree/main/tests/fixtures/examples/nf-wave) holds graphs, such as a filter, and a project that uses it has them in its catalog.
-- Let an AI client on your computer read or edit the open project: **AI client** in the menu of the window. This is off until you turn it on, and has not been tried with a real client yet. See [AI clients](/internals/tools/#ai-clients) for what a client gets to see.
+- Let an AI client on your computer read or edit the open project, and show you blocks in it: **AI client** in the menu of the window. This is off until you turn it on, and has not been tried with a real client yet. See [AI clients](/internals/tools/#ai-clients) for what a client gets to see.
 - Look up every key and action in the [reference of the editor](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/nfgui.md).
 - Read [Under the hood](/internals/) for the files of a project, the firmware and the other tools.
 - Ask questions in the [issues of nodeflight-tools](https://github.com/nodeflight/nodeflight-tools/issues).

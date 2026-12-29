@@ -64,8 +64,7 @@ class Editor:
         home, state = directory / "home", directory / "state"
         home.mkdir()
         (state / "nfgui").mkdir(parents=True)
-        settings = '{"egui": "(options:(theme_preference:%s))"}' % theme.capitalize()
-        (state / "nfgui" / "window.ron").write_text(settings)
+        (state / "nfgui" / "settings.json").write_text(json.dumps({"theme": theme}))
         self.env |= {
             "HOME": str(home),
             "XDG_STATE_HOME": str(state),
