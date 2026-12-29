@@ -118,6 +118,7 @@ These parts are in the firmware:
 - **Receiver:** modules that decode the protocols F.Port and CRSF. The one for CRSF has worked with an ExpressLRS receiver
 - **Motor output:** DShot 300 and 600. The signal has been checked on a development board, but not with an ESC or a motor. The ESC has to stop the motor by itself when the signal ends, see [Failsafe of the ESC](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/configuration.md#failsafe-of-the-esc)
 - **Arming:** modules that give the motor output a permit to run, which expires after a short time. They have passed unit tests, and the switch sequence a trial on one board without an ESC or a motor. They have not been tried with a motor. See [Arming](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/configuration.md#arming)
+- **Filters:** low-pass, high-pass, notch and band-pass, with a fixed frequency or one that moves. See [Filters](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/filters.md)
 - **Servo output:** the pulse signal that servos use
 - **Recording and tuning:** the recorder and the params of the sections above
 
@@ -128,7 +129,7 @@ These parts are in the firmware:
 - Attitude estimation, which works out the angle of the drone from its sensors
 - Failsafe handling for a drone
 - A quadcopter project to load
-- A flight controller board that is tested as a whole. On the Holybro Kakute F7 HDV, the firmware starts with USB, the control protocol and the log. The motion sensor, the motor outputs and writing to the SD card have not been tested on that board
+- A flight controller board that is tested as a whole. On the Holybro Kakute F7 HDV, the firmware runs with USB, the control protocol, the log and the SD card. The motion sensor and the motor outputs have not been tested on that board
 
 Speed that suits a quadcopter is a design goal of the firmware. No flight has confirmed it.
 

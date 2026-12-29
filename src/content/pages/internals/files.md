@@ -73,13 +73,13 @@ A wire carries a physical quantity, such as an angle or an angle per time. The d
 
 A module can take any quantity and state how the result follows from it. `int_f` integrates over time: from an input `x`, it gives `x*time`. In the filter above, the input has the quantity `x` and the gain `1/time`. The product is `x/time`, and its integral is `x` again, which `err` can compare with the input.
 
-Angular velocities are in rad/s in every file and on the device. A param can choose Hz or rpm as the [unit](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/formats/descriptions.md#units-of-angular-velocities) in which the tools show and read its value.
+Angular velocities are in rad/s in every file and on the device. A module or a param can choose Hz or rpm as the [unit](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/formats/descriptions.md#units-of-angular-velocities) in which the tools show and read its values. The cut-off frequency of a filter, for example, is in Hz in the editor.
 
 Quantities exist in the host tools only. The [module description format](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/module_description_format.md#quantities) defines them.
 
 ## Edit as text
 
-Any text editor works. The [extension for VS Code](https://github.com/nodeflight/nodeflight-vscode/blob/main/README.md) adds highlighting, build tasks, and the errors, hints and completion of the language server [`nflsp`](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/nflsp.md). Other editors with a client for the Language Server Protocol can use `nflsp` directly.
+Any text editor works. The [extension for VS Code](https://github.com/nodeflight/nodeflight-vscode/blob/main/README.md) adds highlighting, build tasks, and the errors, hints and completion of the language server [`nflsp`](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/nflsp.md). Its command **Open in NodeFlight GUI** shows the block at the cursor in the graphical editor, from a graph or from a compiled netlist. Other editors with a client for the Language Server Protocol can use `nflsp` directly.
 
 The graphical editor changes the same files. When another program changes a file, the [editor](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/nfgui.md) notices.
 

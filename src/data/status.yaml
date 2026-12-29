@@ -80,7 +80,7 @@ live-view:
 
 vscode:
   name: VS Code extension
-  summary: Highlights NodeFlight files, connects nflsp, and runs builds and checks.
+  summary: Highlights NodeFlight files, connects nflsp, runs builds and checks, and opens the graphical editor.
   state: available
   source: { repository: nodeflight-vscode, path: README.md }
 

@@ -55,15 +55,30 @@ Peripheral drivers and chip families have descriptions too. See the [module desc
 | STM32F722 | Supported, the primary development platform |
 | STM32F746 | Partial support |
 | nRF52840 | Partial support |
-| STM32F745 | Partial support. The motion sensor, the motor outputs and writing to the SD card are not tested |
+| STM32F745 | Partial support. The motion sensor and the motor outputs are not tested |
 | STM32F765, F405, F411, F446 | Builds, not run on hardware |
 | RP2350A, RP2354B | Builds, not run on hardware |
 
-On the nRF52840, control loops, servo output, digital inputs and outputs, the log and the disk over USB work. One of its two serial ports can receive. The module for CRSF receivers runs on it, tested with generated frames and not with a receiver. F.Port receivers, motion sensors, SD cards and DShot do not work there yet.
+On the nRF52840, control loops, servo output, digital inputs and outputs, the log and the disk over USB work. One of its two serial ports can receive. The module for CRSF receivers runs on it, tested with generated frames and not with a receiver. An SD card has been read and written on the nRF52840-DK, but the deployment for that board does not use one. Motion sensors are not tested there. F.Port receivers and DShot do not work there yet.
 
 The RP2350A is the chip of the Raspberry Pi Pico 2. The firmware has a deployment for that board, with a [board test](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/pico2.md#board-test) that has not been run yet.
 
 The [firmware documentation](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/index.md) has the current list.
+
+## Filters
+
+A filter passes a part of the frequencies of a signal and removes the rest.
+
+| Modules | Use |
+| - | - |
+| `lowpass`, `lowpass2` | Remove the noise of a sensor. The second one removes more, with more delay |
+| `highpass` | Remove the offset or the drift of a sensor |
+| `notch` | Remove a vibration at a known frequency, such as that of a motor |
+| `bandpass` | Take one tone out of a signal |
+
+Each filter has a module for a fixed frequency, such as `notch_f`. For a frequency that moves, two modules share the work: `notch_coef_f` computes the coefficients, and `notch_apply_f` filters a signal with them. One set of coefficients can serve several signals. It goes over one wire, as a vector of numbers.
+
+[Filters](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/filters.md) has the limits of the frequencies, the execution times and the math.
 
 ## Arming
 
