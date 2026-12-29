@@ -56,7 +56,7 @@ nflsp:
 
 nfmcp:
   name: nfmcp
-  summary: Gives AI clients access to one project, within limits that the user sets.
+  summary: Lets AI clients read one project, and edit the files that the user allows.
   state: available
   source: { repository: nodeflight-tools, path: docs/nfmcp.md }
 

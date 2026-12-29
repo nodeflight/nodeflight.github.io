@@ -54,7 +54,9 @@ nfutil edit --dry-run bench.nfproj commands.json
 
 [`nfmcp`](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/nfmcp.md) is a server for the Model Context Protocol. A client can read one project, edit it, undo its edits and check the build. It cannot deploy to a device.
 
-Two settings limit the client, and the lower one applies: the option `--access` of the server, and the [`ai` node](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/formats/nfproj.md#ai-access) of the project file, with a level for each file. Without the `ai` node, a client has no access.
+**A client reads every input file of the project**, and what it reads goes to the service behind the client. No setting hides a single file. To keep a file from the service, start no server for the project.
+
+Two settings limit what a client changes, and the lower one applies: the option `--access` of the server, and the [`ai` node](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/formats/nfproj.md#ai-access) of the project file, with the level `read` or `edit` for each file. Without the `ai` node, a client can change nothing.
 
 The `ai` node can also lock a file to the content that you accepted. `nfbuild` fails when the file differs from it. After a change that you have looked at, [`nfutil lock`](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/nfutil.md#lock) updates the lock. `nfmcp` has no such command.
 
