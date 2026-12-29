@@ -90,6 +90,8 @@ Move around in the graph:
 - To move the view, drag with the middle mouse button, or hold `Space` and drag.
 - To see everything again, press `Home` with the pointer over the graph.
 
+`F1` lists all keyboard shortcuts.
+
 Zoom in on the filter, on the right of the graph:
 
 <figure class="shot">
@@ -261,8 +263,9 @@ The files are the same as those of the program `nfbuild` on the command line. Th
 - Draw a filter of your own: **New graph** in the panel Project adds an empty graph, which you can then use as a block from the catalog.
 - Show a value in its block, such as the gain of `scale`: select the box between the name and the field in the inspector.
 - Give a signal a name with **Replace by label** in the context menu of its wire. The tags of the [label](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/nfgui.md#labels) bring the signal to distant blocks, without long wires across the diagram.
-- Copy blocks with `Ctrl+C` and `Ctrl+V`, or move them with `Ctrl+X` and `Ctrl+V`, and turn a selection into a graph of its own with **Create subsystem** in the context menu.
+- Select everything in a graph with `Ctrl+A`. Copy blocks with `Ctrl+C` and `Ctrl+V`, or move them with `Ctrl+X` and `Ctrl+V`, and turn a selection into a graph of its own with **Create subsystem** in the context menu.
 - Share graphs between projects. A [library](https://github.com/nodeflight/nodeflight-tools/tree/main/tests/fixtures/examples/nf-wave) holds graphs, such as a filter, and a project that uses it has them in its catalog.
+- Let an AI client on your computer read or edit the open project: **AI client** in the menu of the window. This is off until you turn it on, and has not been tried with a real client yet. See [AI clients](/internals/tools/#ai-clients) for what a client gets to see.
 - Look up every key and action in the [reference of the editor](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/nfgui.md).
 - Read [Under the hood](/internals/) for the files of a project, the firmware and the other tools.
 - Ask questions in the [issues of nodeflight-tools](https://github.com/nodeflight/nodeflight-tools/issues).
