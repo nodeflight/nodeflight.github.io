@@ -88,9 +88,9 @@ Move around in the graph:
 
 - To zoom, hold `Ctrl` and turn the mouse wheel.
 - To move the view, drag with the middle mouse button, or hold `Space` and drag.
-- To see everything again, press `Home` with the pointer over the graph.
+- To see everything again, click the graph and press `Home`.
 
-`F1` lists all keyboard shortcuts.
+A blue frame around the graph shows that the keyboard acts on it. `F6` goes to the next panel, and `F1` lists all keyboard shortcuts.
 
 Zoom in on the filter, on the right of the graph:
 
@@ -182,7 +182,7 @@ While you drag, circles mark the ports that accept the wire. A drop on any other
 </div>
 </figure>
 
-An output can feed many inputs, but an input takes one wire. To remove a wire, click it and press `Delete`.
+An output can feed many inputs, but an input takes one wire. To remove a wire, click it and press `Delete`. You can also connect an input without drawing: choose its source in the inspector.
 
 ## 7. Solve a problem
 
@@ -242,7 +242,7 @@ Press `Ctrl+S` to save. The diagram is complete.
 
 The example has no motor. In a project with one, the editor shows more:
 
-- **A question before you add a block.** Some modules have a warning, such as one that lets motors start without an arming sequence. The editor shows the warning, and adds the block only when you select **Add**.
+- **A question before you add a block.** Some modules have a warning, such as one that lets motors start without an arming sequence. The editor shows the warning, and adds the block only when you select **Add**. When an AI client wants to add such a block, the editor asks you as well.
 - **A triangle with an exclamation mark.** It marks dangerous modules in the catalog, in the graph and in the inspector.
 - **A dashed magenta wire.** It carries a permit for motors. The module `arming_gate` makes a permit from switches.
 - **An error for a peripheral that is used twice.** A peripheral of the chip, such as a timer, can have one user.
@@ -267,6 +267,7 @@ The files are the same as those of the program `nfbuild` on the command line. Th
 - Select everything in a graph with `Ctrl+A`. Copy blocks with `Ctrl+C` and `Ctrl+V`, or move them with `Ctrl+X` and `Ctrl+V`, and turn a selection into a graph of its own with **Create subsystem** in the context menu.
 - Share graphs between projects. A [library](https://github.com/nodeflight/nodeflight-tools/tree/main/tests/fixtures/examples/nf-wave) holds graphs, such as a filter, and a project that uses it has them in its catalog.
 - Let an AI client on your computer read or edit the open project, and show you blocks in it: **AI client** in the menu of the window. This is off until you turn it on, and has not been tried with a real client yet. See [AI clients](/internals/tools/#ai-clients) for what a client gets to see.
+- Work without a mouse. Most of the editor can be used by keyboard, see [Use by keyboard](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/nfgui.md#use-by-keyboard) for the keys and the exceptions.
 - Look up every key and action in the [reference of the editor](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/nfgui.md).
 - Read [Under the hood](/internals/) for the files of a project, the firmware and the other tools.
 - Ask questions in the [issues of nodeflight-tools](https://github.com/nodeflight/nodeflight-tools/issues).

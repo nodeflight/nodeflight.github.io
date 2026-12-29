@@ -301,7 +301,7 @@ def perform(editor):
     editor.move(EMPTY)
     editor.shoot("param", 782, 256, 1200, 660)
     editor.click((545, 355))
-    editor.choose((1000, 383), (950, 554))
+    editor.choose((1000, 383), (950, 580))
     editor.settle()
 
     # 8. Log the result
