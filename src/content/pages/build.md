@@ -106,6 +106,7 @@ Zoom in on the filter, on the right of the graph:
 - Signals go from left to right. `gen` gives the sine wave. The blocks `filt` and `sine` write values to the log.
 - `lp_err`, `lp_rate` and `lp` are the filter. They subtract the output from the input, multiply the difference by a gain, and integrate the result.
 - Many blocks have a symbol. The circle of `lp_err` has a plus and a minus sign at its inputs, the triangle of `lp_rate` has the gain in it, and `lp` has an integral sign. Other blocks are rectangles with their name.
+- `gen` has an open port at its left. An adder takes any number of inputs, so it always shows one that is free. This is no error.
 - The color shows the schedule of a block, as a bar at its top or a dot beside its symbol. The filter runs on `fast`, 1000 times per second. The sine and the log run on `slow`, 100 times per second.
 - The badge z<sup>-1</sup> marks the feedback. `lp_err` reads the value that `lp` had in the previous run.
 - A diamond marks a wire between two schedules.
@@ -182,7 +183,7 @@ While you drag, circles mark the ports that accept the wire. A drop on any other
 </div>
 </figure>
 
-An output can feed many inputs, but an input takes one wire. To remove a wire, click it and press `Delete`. You can also connect an input without drawing: choose its source in the inspector.
+An output can feed many inputs, but an input takes one wire. The blocks `add_f`, `and_b` and `or_b` take any number of inputs: when you connect the free one, the next one appears. To remove a wire, click it and press `Delete`. You can also connect an input without drawing: choose its source in the inspector.
 
 ## 7. Solve a problem
 

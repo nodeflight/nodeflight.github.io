@@ -64,7 +64,7 @@ nfdevice --port <port> deploy build
 nfdevice --port <port> info build
 ```
 
-[`deploy`](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/nfdevice.md#deploy) checks that the build fits the firmware, writes the changed files to the SD card and restarts the device. It ends with `deployed:` and the name of the project when the device runs what you compiled. [`info`](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/nfdevice.md#info) repeats the comparison at any time, and prints the timing of the schedules.
+[`deploy`](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/nfdevice.md#deploy) checks that the build fits the firmware, writes the changed files to the SD card and restarts the device. It ends with `deployed:` and the name of the project when the device runs what you compiled. [`info`](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/nfdevice.md#info) repeats the comparison at any time, and prints the timing of the schedules. Its line `reset:` tells why the device started last, such as `power-on` or `software`. See [Reset cause](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/identity.md#reset-cause) for what each chip can tell, and which causes have not been tested.
 
 When the device rejects a line, `deploy` reports the line and the block in the project that it comes from. You can repeat the command after every failure.
 
