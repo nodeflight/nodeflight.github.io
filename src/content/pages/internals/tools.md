@@ -17,7 +17,7 @@ The repository `nodeflight-tools` holds every host program. The [README](https:/
 | [`nfbuild`](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/nfbuild.md) | Compile a project |
 | [`nfutil`](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/nfutil.md) | Check, format, compare, edit and draw project files, and convert recordings |
 | [`nfdevice`](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/nfdevice.md) | Deploy to a device, read its log and files, tune params |
-| [`nfgui`](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/nfgui.md) | Edit graphs in a window |
+| [`nfgui`](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/nfgui.md) | Edit graphs in a window, and compile the project |
 | [`nfsim`](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/nfsim.md) | Run scenarios in simulated time and check the results |
 | [`nflsp`](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/nflsp.md) | Serve text editors |
 | [`nfmcp`](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/nfmcp.md) | Serve AI clients |

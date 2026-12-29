@@ -50,9 +50,9 @@ On a phone, the front page shows a crop of the image. `.window img` in `src/page
 
 ## Refresh the images of the editor guide
 
-`tools/guide-images.py` performs the steps of `src/content/pages/build.md` in `nfgui`, on a headless X server of its own, and writes the images of both themes. It compares the saved project with the result that the guide promises, and replaces no image when they differ. A run takes about two and a half minutes.
+`tools/guide-images.py` performs the steps of `src/content/pages/build.md` in `nfgui`, on a headless X server of its own, and writes the images of both themes. It compares the saved project with the result that the guide promises, and its build with the one of `nfbuild`, and replaces no image when they differ. A run takes about two and a half minutes.
 
-Requires Python 3.9 or later, Xvfb, xdotool, ImageMagick, and `nfgui` and `nfutil` built from a checkout of [nodeflight-tools](https://github.com/nodeflight/nodeflight-tools), here in `$tools`:
+Requires Python 3.9 or later, Xvfb, xdotool, ImageMagick, and `nfgui`, `nfutil` and `nfbuild` built from a checkout of [nodeflight-tools](https://github.com/nodeflight/nodeflight-tools), here in `$tools`:
 
 ```sh
 tools/guide-images.py $tools/target/release/nfgui $tools/target/release/nfutil \

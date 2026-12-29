@@ -28,10 +28,12 @@ SETTLE_PICTURES = 40
 
 # A place without a block, a wire or a legend in every view below.
 EMPTY = (650, 470)
-FIT = (303, 18)
+FIT = (344, 18)
 SEARCH = (110, 76)
 FOUND = (35, 123)
 LP_GAIN = (830, 362)
+BUILD = (150, 18)
+REPLACE = (410, 442)
 
 
 class GuideError(Exception):
@@ -324,6 +326,12 @@ def perform(editor):
     editor.move(EMPTY)
     editor.shoot("diagram", 242, 212, 988, 402)
 
+    # Run it on a board
+    editor.click(BUILD)
+    editor.settle()
+    editor.click(REPLACE)
+    editor.settle()
+
 
 def query(nfutil, project, subject):
     return json.loads(run(nfutil, "query", project, subject))
@@ -379,6 +387,18 @@ def compare(expected, found):
                 raise GuideError(f"[result error]: Expected {kind} {name} {want}, found {have}")
 
 
+def compare_build(nfbuild, project, directory):
+    """Raises an error when the build of the editor differs from the one of nfbuild."""
+    expected = directory / "expected"
+    run(nfbuild, project, "--out", expected)
+    want, have = (
+        {path.name: path.read_bytes() for path in build.iterdir()}
+        for build in (expected, project.parent / "build")
+    )
+    if want != have:
+        raise GuideError("[result error]: Invalid build, differs from nfbuild")
+
+
 def take(arguments, theme, directory):
     """Performs the guide in one theme, checks the result and returns the images."""
     # The copy hides the path of the examples, which the editor can show.
@@ -392,6 +412,7 @@ def take(arguments, theme, directory):
             (directory / "failure.ppm").write_bytes(editor.screen())
             raise
     compare(expected, describe(arguments.nfutil, project))
+    compare_build(arguments.nfutil.with_name("nfbuild"), project, directory)
     return sorted(directory.glob("*.png"))
 
 

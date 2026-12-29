@@ -92,7 +92,7 @@ nfutil check bench.nfproj
 nfbuild bench.nfproj --out build
 ```
 
-The same input gives the same bytes. `nfutil` also formats files, prints the difference in meaning of two versions, and draws a graph as SVG.
+The same input gives the same bytes, also from **Build** in the graphical editor. `nfutil` also formats files, prints the difference in meaning of two versions, and draws a graph as SVG.
 
 ## Scenarios
 

@@ -62,7 +62,7 @@ nfmcp:
 
 nfgui:
   name: Graphical editor
-  summary: Edits the graphs of a project and the values of its params. It cannot build, deploy or simulate yet.
+  summary: Edits the graphs of a project and the values of its params, and compiles it. It cannot deploy or simulate yet.
   state: in development
   source: { repository: nodeflight-tools, path: docs/nfgui.md }
 

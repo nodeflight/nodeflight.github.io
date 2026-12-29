@@ -37,7 +37,7 @@ The starting point is an example with a 1 Hz sine wave and a low-pass filter. Yo
 </div>
 </figure>
 
-You need a computer, but no board until the last section. The editor, `nfgui`, is in development. It edits diagrams. Other programs compile them and write them to a board.
+You need a computer, but no board until the last section. The editor, `nfgui`, is in development. It edits diagrams and compiles them. Another program writes the result to a board.
 
 ## 1. Get the editor
 
@@ -46,10 +46,10 @@ There are no downloads yet, so you build the editor from source. Install Git and
 ```sh
 git clone --recurse-submodules https://github.com/nodeflight/nodeflight-tools
 cd nodeflight-tools
-cargo build --release -p nfgui -p nfbuild
+cargo build --release -p nfgui
 ```
 
-The first build takes several minutes. It creates the programs `nfgui` and `nfbuild` in `target/release`.
+The first build takes several minutes. It creates the program `nfgui` in `target/release`.
 
 ## 2. Open the project
 
@@ -78,6 +78,7 @@ Click the block `lp`. The window has these parts:
 - **The graph**, in the middle, is the diagram.
 - **Inspector**, on the right, shows the fields of the selected block. With nothing selected, it shows those of the graph.
 - **Problems**, at the bottom, lists what the compiler finds. It checks the project after each change.
+- **Variables** and **Changes**, two tabs behind Problems, list the values of all params and the changes that you have not saved.
 
 To choose a light or a dark window, open the menu in the top left corner and select **Theme**.
 
@@ -156,13 +157,13 @@ The new block multiplies its two inputs. Its symbol is a circle with a multiplic
 <figure class="shot">
 <div role="group" aria-label="Screenshot of the new block" tabindex="0">
 
-![The block scale is selected in the graph. In the inspector, its schedule is fast, and the inputs a and b are marked as missing.](../../assets/guide/block-light.png)
-![The block scale is selected in the graph. In the inspector, its schedule is fast, and the inputs a and b are marked as missing.](../../assets/guide/block-dark.png)
+![The block scale is selected in the graph, with a red disc as the mark of an error. In the inspector, its schedule is fast, and the inputs a and b are marked as missing.](../../assets/guide/block-light.png)
+![The block scale is selected in the graph, with a red disc as the mark of an error. In the inspector, its schedule is fast, and the inputs a and b are marked as missing.](../../assets/guide/block-dark.png)
 
 </div>
 </figure>
 
-An orange frame marks a field that still needs a value. Here, these are the two inputs.
+An orange frame marks a field that still needs a value. Here, these are the two inputs. The red disc with a cross marks a block with an error.
 
 ## 6. Draw a wire
 
@@ -183,13 +184,13 @@ An output can feed many inputs, but an input takes one wire. To remove a wire, c
 
 ## 7. Solve a problem
 
-The panel **Problems** has one error left: `Missing input b of scale`.
+The panel **Problems** has one error left: `Missing input b of scale`. A click on it selects the block, also when the block is in another graph or out of view.
 
 <figure class="shot">
 <div role="group" aria-label="Screenshot of the problem" tabindex="0">
 
-![The input b, at the bottom of the block scale, has no wire. The panel Problems shows the error: Missing input b of scale.](../../assets/guide/problem-light.png)
-![The input b, at the bottom of the block scale, has no wire. The panel Problems shows the error: Missing input b of scale.](../../assets/guide/problem-dark.png)
+![The input b, at the bottom of the block scale, has no wire. A red disc marks the block. The panel Problems shows the error: Missing input b of scale.](../../assets/guide/problem-light.png)
+![The input b, at the bottom of the block scale, has no wire. A red disc marks the block. The panel Problems shows the error: Missing input b of scale.](../../assets/guide/problem-dark.png)
 
 </div>
 </figure>
@@ -248,14 +249,12 @@ These signs do not make a system safe. Arming has passed unit tests and a trial 
 
 ## Run it on a board
 
-The editor cannot build or deploy yet, so the next steps are on the command line. In the directory `nodeflight-tools`, compile the project:
+Compile the project:
 
-```sh
-rm -rf ../bench/build
-target/release/nfbuild ../bench/bench.nfproj --out ../bench/build
-```
+1. Click **Build**, the hammer in the button bar.
+2. The editor proposes the directory `build` of the project. The example comes with the output of an earlier build in it, so choose **Replace**.
 
-The command prints the same infos and writes its output to the directory `build` of the project. The example is made for the development board NUCLEO-F746ZG. To flash the board, deploy the project, read the log and tune `scale_gain` while it runs, continue with [Using NodeFlight](/use/).
+The files are the same as those of the program `nfbuild` on the command line. The editor cannot deploy yet, so the next steps need the command line. The example is made for the development board NUCLEO-F746ZG. To flash the board, deploy the project, read the log and tune `scale_gain` while it runs, continue with [Using NodeFlight](/use/).
 
 ## Next steps
 
