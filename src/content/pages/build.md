@@ -245,10 +245,10 @@ The example has no motor. In a project with one, the editor shows more:
 
 - **A question before you add a block.** Some modules have a warning, such as one that lets motors start without an arming sequence. The editor shows the warning, and adds the block only when you select **Add**. When an AI client wants to add such a block, the editor asks you as well.
 - **A triangle with an exclamation mark.** It marks dangerous modules in the catalog, in the graph and in the inspector.
-- **A dashed magenta wire.** It carries a permit for motors. The module `arming_gate` makes a permit from switches.
+- **A dashed magenta wire.** It carries a permit for motors. The module `arming_gate` makes a permit from two switches and two criteria, such as a low throttle and a receiver without failsafe.
 - **An error for a peripheral that is used twice.** A peripheral of the chip, such as a timer, can have one user.
 
-These signs do not make a system safe. Arming has passed unit tests and a trial on one board without an ESC or a motor, and a test with one motor without a propeller. See [Arming](/internals/firmware/#arming) for how it works, and [Blocks with a warning](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/nfgui.md#blocks-with-a-warning) for the details in the editor.
+These signs do not make a system safe. Arming has passed unit tests and a trial on one board without an ESC or a motor, and tests with motors without propellers. See [Arming](/internals/firmware/#arming) for how it works, and [Blocks with a warning](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/nfgui.md#blocks-with-a-warning) for the details in the editor.
 
 ## Run it on a board
 

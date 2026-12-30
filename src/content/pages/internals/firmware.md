@@ -59,7 +59,7 @@ Peripheral drivers and chip families have descriptions too. See the [module desc
 | STM32F722 | Supported, the primary development platform |
 | STM32F746 | Partial support |
 | nRF52840 | Partial support |
-| STM32F745 | Partial support. Motor outputs 2 to 4 of the Kakute F7 HDV are not tested |
+| STM32F745 | Partial support. The motor outputs are tested without propellers only |
 | STM32F765, F405, F411, F446 | Builds, not run on hardware |
 | RP2350A, RP2354B | Builds, not run on hardware |
 
@@ -86,13 +86,24 @@ Each filter has a module for a fixed frequency, such as `notch_f`. For a frequen
 
 ## Arming
 
-A module can hold back an output that can hurt, such as a motor, until it gets a permit. A permit expires 200 ms after its issue, so the output also stops when the module that issues it stops. When the schedule of the module `arming_gate` has not run for 200 ms, the whole sequence of the switches is needed again. The DShot modules need such a permit. Configurations with DShot from before this change have to be adapted.
+A module can hold back an output that can hurt, such as a motor, until it gets a permit. A permit expires 200 ms after its issue, so the output also stops when the module that issues it stops. The DShot modules need such a permit.
+
+The module `arming_gate` makes a permit from two switches and two criteria. True is good for each input:
+
+| Input | Meaning |
+| - | - |
+| `pre_arm` | Switch that prepares the arming. It has to be off, then on |
+| `arm` | Switch that arms when it turns on after `pre_arm`, and disarms when it is off |
+| `arm_criteria` | Arming is allowed, such as with a low throttle. It counts only at the moment when `arm` turns on |
+| `run_criteria` | The system is healthy, such as a receiver without failsafe. When it is false, the gate disarms and stays disarmed |
+
+After a disarm, a refused arming, or 200 ms without a run of its schedule, the gate needs the whole sequence again. A configuration with the earlier input `prohibit` does not load and has to be adapted.
 
 A permit acts only while the schedule of the motor output runs. When that schedule stops, the firmware sends no more frames, and the motor runs on until the failsafe of the ESC stops it. The firmware cannot check whether an ESC has one, so a device needs [ESCs with this failsafe](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/configuration.md#failsafe-of-the-esc).
 
-When a schedule stops, the outputs of its modules keep their last values. The module `sch_monitor` checks from a second schedule whether the first one still runs, and its output can prohibit arming. It does not check whether the values are right. See [Monitor of a schedule](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/configuration.md#monitor-of-a-schedule).
+When a schedule stops, the outputs of its modules keep their last values. The module `sch_monitor` checks from a second schedule whether the first one still runs, and its output can go to `run_criteria`. It does not check whether the values are right. See [Monitor of a schedule](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/configuration.md#monitor-of-a-schedule).
 
-Arming has passed unit tests and a trial on one board without an ESC or a motor. The trial covered the switch sequence of `arming_gate`, and the stop after a disarm and after the schedule of the gate stops. In a test with one motor without a propeller, on a [Kakute F7 HDV](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/kakute-f7-hdv.md#tested-on-the-board), the motor started with a permit from `arming_gate` and stopped without one. Arming is no guarantee of safety. The section [Arming](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/configuration.md#arming) describes the modules and the sequence of the switches.
+Arming has passed unit tests and a trial on one board without an ESC or a motor. The trial covered the switch sequence of `arming_gate`, and the stop after a disarm and after the schedule of the gate stops. In tests with motors without propellers, on a [Kakute F7 HDV](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/kakute-f7-hdv.md#tested-on-the-board), the motors started with a permit and stopped when it ended. All these trials ran before the gate got the inputs `arm_criteria` and `run_criteria`. Arming is no guarantee of safety. The section [Arming](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/configuration.md#arming) describes the modules and the sequence of the switches.
 
 The host tools know permits as a [type of their own](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/formats/descriptions.md#type-arming). They reject a wire from another type to an arming input and name the module that belongs between them. They warn about modules that issue permits without the sequence, such as `arming_always`.
 
