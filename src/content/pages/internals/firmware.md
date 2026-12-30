@@ -25,7 +25,7 @@ Loading stops at the first line that the firmware rejects, and the log names the
 
 ## Descriptions beside the code
 
-Each module has a description file next to its C file, with its arguments, outputs, quantities and documentation. The build generates the C declarations and the module reference from it. The same file goes into the catalog, where the compiler and the language server read it. This is the description of `sub_f`, from [arithmetic.nfmod](https://github.com/nodeflight/nodeflight-fw/blob/main/src/module/math/arithmetic.nfmod):
+Each module has a description file next to its C file, with its arguments, outputs, quantities and documentation. The build generates the C declarations and the module reference from it. The same file goes into the catalog, where the compiler and the language server read it. This is the description of `sub_f`, from [arithmetic.nfmod](https://github.com/nodeflight/nodeflight-fw/blob/main/src/fundamentals/math/arithmetic.nfmod):
 
 ```kdl
 module sub_f {
