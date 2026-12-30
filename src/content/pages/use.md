@@ -115,10 +115,10 @@ The computation of a flight controller is usually fixed, and you tune its number
 
 These parts are in the firmware:
 
-- **Gyro and accelerometer:** drivers for the sensors MPU-6500 and MPU-6000. The one for the MPU-6000 has not run on hardware
+- **Gyro and accelerometer:** drivers for the sensors MPU-6500 and MPU-6000. The one for the MPU-6000 has been tested on the flight controller Holybro Kakute F7 HDV. See [the axes and the noise of the sensor on that board](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/kakute-f7-hdv.md)
 - **Receiver:** modules that decode the protocols F.Port and CRSF. The one for CRSF has worked with an ExpressLRS receiver
-- **Motor output:** DShot 300 and 600. The signal has been checked on a development board, but not with an ESC or a motor. The ESC has to stop the motor by itself when the signal ends, see [Failsafe of the ESC](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/configuration.md#failsafe-of-the-esc)
-- **Arming:** modules that give the motor output a permit to run, which expires after a short time. They have passed unit tests, and the switch sequence a trial on one board without an ESC or a motor. They have not been tried with a motor. See [Arming](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/configuration.md#arming)
+- **Motor output:** DShot 300 and 600. At DShot 600, it has run one motor without a propeller, on one output of the Kakute F7 HDV. The ESC has to stop the motor by itself when the signal ends, see [Failsafe of the ESC](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/configuration.md#failsafe-of-the-esc)
+- **Arming:** modules that give the motor output a permit to run, which expires after a short time. They have passed unit tests, and the switch sequence a trial on one board without an ESC or a motor. In the test with one motor, `arming_gate` gave the permit: the motor started with it and stopped without it. See [Arming](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/configuration.md#arming)
 - **Filters:** low-pass, high-pass, notch and band-pass, with a fixed frequency or one that moves. See [Filters](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/filters.md)
 - **Servo output:** the pulse signal that servos use. It starts with the first value of the configuration, and a servo that has power moves to that position. See [Servos](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/configuration.md#servos)
 - **Recording and tuning:** the recorder and the params of the sections above
@@ -126,11 +126,11 @@ These parts are in the firmware:
 ### What is missing
 
 - A block for PID control
-- A test of the motor output and the arming with ESCs and motors
+- A test of the motor output and the arming with more than one motor
 - Attitude estimation, which works out the angle of the drone from its sensors
 - Failsafe handling for a drone
 - A quadcopter project to load
-- A flight controller board that is tested as a whole. On the Holybro Kakute F7 HDV, the firmware runs with USB, the control protocol, the log, the SD card and a CRSF receiver. The motion sensor and the motor outputs have not been tested on that board
+- A flight controller board that is tested as a whole. On the Holybro Kakute F7 HDV, the firmware runs with USB, the control protocol, the log, the SD card, a CRSF receiver, the motion sensor and one motor output. The other three motor outputs have not been tested. See [what is tested on the board](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/kakute-f7-hdv.md#tested-on-the-board)
 
 Speed that suits a quadcopter is a design goal of the firmware. No flight has confirmed it.
 

@@ -10,7 +10,8 @@ summary: Update over USB, go back to a backup, and recover from an interrupted u
 
 ## What has been tested
 
-- **Tested on two boards:** NUCLEO-F746ZG and NUCLEO-F722ZE, from a computer with Linux. The tests included a USB cable pulled during the write, and a loss of power while the new firmware was incomplete. Both boards completed the update afterwards.
+- **Tested on three boards:** NUCLEO-F746ZG, NUCLEO-F722ZE and [Holybro Kakute F7 HDV](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/kakute-f7-hdv.md#tested-on-the-board), from a computer with Linux.
+- **Interrupted updates tested on the two NUCLEO boards:** a USB cable pulled during the write, and a loss of power while the new firmware was incomplete. Both boards completed the update afterwards.
 - **Not tried on any other board or chip.** This includes the STM32F405, F411, F446 and F765, for which the firmware builds.
 - **Not tested:** a loss of power in the middle of the erase of a flash sector, and the first installation over USB on a board that has another firmware.
 - **Only for STM32.** The command does not update the nRF52840 or the RP2350.

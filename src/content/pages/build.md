@@ -248,7 +248,7 @@ The example has no motor. In a project with one, the editor shows more:
 - **A dashed magenta wire.** It carries a permit for motors. The module `arming_gate` makes a permit from switches.
 - **An error for a peripheral that is used twice.** A peripheral of the chip, such as a timer, can have one user.
 
-These signs do not make a system safe. Arming has passed unit tests and a trial on one board without an ESC or a motor. It has not been tried with a motor. See [Arming](/internals/firmware/#arming) for how it works, and [Blocks with a warning](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/nfgui.md#blocks-with-a-warning) for the details in the editor.
+These signs do not make a system safe. Arming has passed unit tests and a trial on one board without an ESC or a motor, and a test with one motor without a propeller. See [Arming](/internals/firmware/#arming) for how it works, and [Blocks with a warning](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/nfgui.md#blocks-with-a-warning) for the details in the editor.
 
 ## Run it on a board
 
