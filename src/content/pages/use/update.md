@@ -59,7 +59,7 @@ The command compares the board and the chip with the firmware before it writes a
 
 The project on the card was compiled for the old firmware. The update warns when it does not load with the new one. To deploy again, import the new catalog and compile the project, as in [Compile the project](/use/#compile-the-project). Build the newest host tools first: older ones can reject the catalog of a newer firmware. The newest host tools need the newest firmware too: at an older one, `deploy`, `info` and `reset` end with `[protocol error]`. `update` works with both, so update the firmware first.
 
-The firmware has no release yet, and a module can change its meaning. The last such change is in `der_f`, on 28 December 2026: its value `cutoff` is now in rad/s and not in Hz. A project from before that date still compiles, with a cut-off frequency that is 6.28 times too low. Multiply the value in the file by 6.2832. See [Derivative](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/configuration.md#derivatives).
+The firmware has no release yet, and a module can change its meaning. The last such change is in `der_f`, on 28 December 2026: its value `cutoff` is now in rad/s and not in Hz. A project from before that date still compiles, with a cut-off frequency that is 6.28 times too low. Multiply the value in the file by 6.2832. See [Derivative](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/modules/calculation.md#derivatives).
 
 ## Go back to the old firmware
 
