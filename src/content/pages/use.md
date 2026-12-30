@@ -75,8 +75,10 @@ The [graphical editor](/build/) shows the state of a device beside the diagram. 
 - The panel **Device** has the values of `nfdevice info`, such as the uptime and the timing of the schedules.
 - The panel and the status bar tell whether the device runs the open project, the same configuration with other values, or another configuration.
 - When the device has stopped loading at a line, the panel leads to the block that the line comes from. This needs the same project in the editor as on the device.
+- The panel **Log** shows the log lines of the device from the connection on, and can search and copy them.
+- **Files** in the panel **Device** shows the files of the device. You can open a file and save a copy of it on the computer.
 
-While the editor is connected, `nfdevice` cannot use the port. Press **Disconnect** before you run the next command. See [Device](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/nfgui.md#device) for all messages.
+While the editor is connected, `nfdevice` cannot use the port. Press **Disconnect** before you run a command. See [Device](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/nfgui.md#device) for all messages.
 
 ## Read the log
 

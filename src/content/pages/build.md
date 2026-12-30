@@ -172,28 +172,28 @@ An orange frame marks a field that still needs a value. Here, these are the two 
 
 Drag from the port `out`, on the right of `lp`, to the port `a`, on the left of `scale`. A symbol does not show the names of its ports. To see a name, hold the pointer over the port.
 
-While you drag, circles mark the ports that accept the wire. A drop on any other port changes nothing.
+While you drag, blue circles mark the ports that fit. A red circle marks a port where the wire causes an error, such as a wrong type or quantity. Move the wire to the port to see the reason. You can draw such a wire and solve the error later, but the project does not build until then.
 
 <figure class="shot">
 <div role="group" aria-label="Screenshot of the new wire" tabindex="0">
 
-![A blue wire goes from the output of lp to the input a of scale. Circles mark a, b and the input of filt.](../../assets/guide/wire-light.png)
-![A blue wire goes from the output of lp to the input a of scale. Circles mark a, b and the input of filt.](../../assets/guide/wire-dark.png)
+![A blue wire goes from the output of lp to the input a of scale. Blue circles mark a, b and the input of filt. A red circle marks the input of lp.](../../assets/guide/wire-light.png)
+![A blue wire goes from the output of lp to the input a of scale. Blue circles mark a, b and the input of filt. A red circle marks the input of lp.](../../assets/guide/wire-dark.png)
 
 </div>
 </figure>
 
-An output can feed many inputs, but an input takes one wire. The blocks `add_f`, `and_b` and `or_b` take any number of inputs: when you connect the free one, the next one appears. To remove a wire, click it and press `Delete`. You can also connect an input without drawing: choose its source in the inspector.
+An output can feed many inputs, but an input takes one wire. The blocks `add_f`, `and_b` and `or_b` take any number of inputs: when you connect the free one, the next one appears. To remove a wire or a block, click it and press `Delete`. An input that loses its wire stays in its place. You can also connect an input without drawing: choose its source in the inspector.
 
 ## 7. Solve a problem
 
-The panel **Problems** has one error left: `Missing input b of scale`. A click on it selects the block, also when the block is in another graph or out of view.
+The status bar says `Does not build`, and the panel **Problems** has one error left: `Missing input b of scale`. The input has a red arrow with a dotted line, as the mark of a missing wire. A click on the error selects the block, also when the block is in another graph or out of view.
 
 <figure class="shot">
 <div role="group" aria-label="Screenshot of the problem" tabindex="0">
 
-![The input b, at the bottom of the block scale, has no wire. A red disc marks the block. The panel Problems shows the error: Missing input b of scale.](../../assets/guide/problem-light.png)
-![The input b, at the bottom of the block scale, has no wire. A red disc marks the block. The panel Problems shows the error: Missing input b of scale.](../../assets/guide/problem-dark.png)
+![The input b, at the bottom of the block scale, has no wire, but a red arrow with a dotted line. A red disc marks the block. The panel Problems shows the error: Missing input b of scale.](../../assets/guide/problem-light.png)
+![The input b, at the bottom of the block scale, has no wire, but a red arrow with a dotted line. A red disc marks the block. The panel Problems shows the error: Missing input b of scale.](../../assets/guide/problem-dark.png)
 
 </div>
 </figure>
