@@ -63,15 +63,17 @@ The firmware has no release yet, and a module can change its meaning. The last s
 
 ## Go back to the old firmware
 
-Every update first writes the whole flash of the board to a file. Its name ends with `.nfbackup`, and the command prints its path. To write it back:
+Every update first writes the whole flash of the board to a file, unless you give the option `--no-backup`. Its name ends with `.nfbackup`, and the command prints its path. To write it back:
 
 ```sh
 nfdevice --port <port> update --restore <backup>
 ```
 
+With `--no-backup`, there is no way back to the old firmware, unless you have a build of it or an older backup. See [Backup](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/nfdevice.md#backup).
+
 ## After an interrupted update
 
-The start of the firmware is erased first and written last. After an interrupted write, no firmware starts, so the board never runs half of one. The boot loader cannot be erased, and the backup is on your computer.
+The start of the firmware is erased first and written last. After an interrupted write, no firmware starts, so the board never runs half of one. The boot loader cannot be erased, and the backup is on your computer, unless you left it out.
 
 When the command ends with an error, its lines `device:` say what the board has, and give the commands to go on.
 

@@ -189,11 +189,9 @@ class Editor:
 
     def zoom_in(self, point, clicks):
         self.hover(point)
-        self.xdotool("keydown", "ctrl")
         for _ in range(clicks):
             self.xdotool("click", 4)
             time.sleep(0.15)
-        self.xdotool("keyup", "ctrl")
         time.sleep(0.25)
 
     def key(self, keys):

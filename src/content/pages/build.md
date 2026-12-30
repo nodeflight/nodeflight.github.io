@@ -86,7 +86,7 @@ To choose a light or a dark window, open the menu in the top left corner and sel
 
 Move around in the graph:
 
-- To zoom, hold `Ctrl` and turn the mouse wheel.
+- To zoom, turn the mouse wheel. The view zooms at the pointer.
 - To move the view, drag with the middle mouse button, or hold `Space` and drag.
 - To see everything again, click the graph and press `Home`.
 
@@ -257,7 +257,7 @@ Compile the project:
 1. Click **Build**, the hammer in the button bar.
 2. The editor proposes the directory `build` of the project. The example comes with the output of an earlier build in it, so choose **Replace**.
 
-The files are the same as those of the program `nfbuild` on the command line. The editor cannot deploy yet, so the next steps need the command line. The example is made for the development board NUCLEO-F746ZG. To flash the board, deploy the project, read the log and tune `scale_gain` while it runs, continue with [Using NodeFlight](/use/).
+The files are the same as those of the program `nfbuild` on the command line. The editor can connect to a board and compare it with the project, but it cannot deploy yet, so the next steps need the command line. The example is made for the development board NUCLEO-F746ZG. To flash the board, deploy the project, read the log and tune `scale_gain` while it runs, continue with [Using NodeFlight](/use/). To see in the editor what the board runs, see [Compare in the editor](/use/#compare-in-the-editor).
 
 ## Next steps
 
