@@ -101,11 +101,27 @@ After a disarm, a refused arming, or 200 ms without a run of its schedule, the g
 
 A permit acts only while the schedule of the motor output runs. When that schedule stops, the firmware sends no more frames, and the motor runs on until the failsafe of the ESC stops it. The firmware cannot check whether an ESC has one, so a device needs [ESCs with this failsafe](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/configuration.md#failsafe-of-the-esc).
 
-When a schedule stops, the outputs of its modules keep their last values. The module `sch_monitor` checks from a second schedule whether the first one still runs, and its output can go to `run_criteria`. It does not check whether the values are right. See [Monitor of a schedule](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/configuration.md#monitor-of-a-schedule).
+A criterion from another schedule keeps its last value when that schedule stops. A [heartbeat](#heartbeats) lets the gate notice the stop.
 
 Arming has passed unit tests and a trial on one board without an ESC or a motor. The trial covered the switch sequence of `arming_gate`, and the stop after a disarm and after the schedule of the gate stops. In tests with motors without propellers, on a [Kakute F7 HDV](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/kakute-f7-hdv.md#tested-on-the-board), the motors started with a permit and stopped when it ended. All these trials ran before the gate got the inputs `arm_criteria` and `run_criteria`. Arming is no guarantee of safety. The section [Arming](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/configuration.md#arming) describes the modules and the sequence of the switches.
 
 The host tools know permits as a [type of their own](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/formats/descriptions.md#type-arming). They reject a wire from another type to an arming input and name the module that belongs between them. They warn about modules that issue permits without the sequence, such as `arming_always`.
+
+## Heartbeats
+
+When a schedule stops, the outputs of its modules keep their last values, and the modules of other schedules keep reading them. A heartbeat shows that a schedule still runs:
+
+- `heartbeat_source` issues a heartbeat on each run of the monitored schedule.
+- `heartbeat_source_gated` does the same, but only on runs in which its input `healthy` is true.
+- `heartbeat_monitor` runs in the schedule that reads the values. Its output `healthy` is true while the heartbeat is younger than `max_age`.
+
+The output of the monitor can go to `run_criteria` of `arming_gate`, or select a fallback value. The two schedules can be in different stages.
+
+A heartbeat shows that its source ran, and not that the values of the schedule are right. The monitor needs a schedule that does not depend on the monitored one. If both stop, its output keeps its last value too.
+
+The compiler shows where a schedule reads another one without a monitor, and warns about a monitor that stops together with its source. Neither blocks the build: a project decides itself which values need a monitor. [Heartbeats](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/formats/nfgraph.md#heartbeats) describes these checks.
+
+The heartbeat modules have passed unit tests and a trial on one board without an ESC or a motor. They replace the module `sch_monitor`: a configuration that uses it does not load and has to be adapted. [Heartbeat of a schedule](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/modules/arming.md#heartbeat-of-a-schedule) has an example and the limits.
 
 ## Build and test the firmware
 
