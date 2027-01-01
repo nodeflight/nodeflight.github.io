@@ -59,7 +59,7 @@ Peripheral drivers and chip families have descriptions too. See the [module desc
 | STM32F722 | Supported, the primary development platform |
 | STM32F746 | Partial support |
 | nRF52840 | Partial support |
-| STM32F745 | Partial support. The motor outputs are tested without propellers only |
+| STM32F745 | Partial support. The motor outputs were tested with earlier versions, without propellers only |
 | STM32F765, F405, F411, F446 | Builds, not run on hardware |
 | RP2350A, RP2354B | Builds, not run on hardware |
 

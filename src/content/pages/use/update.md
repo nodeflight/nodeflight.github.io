@@ -22,10 +22,12 @@ Do not update a board over USB if you cannot reach its boot pin or boot button, 
 
 The control protocol changed on 1 January 2027. Firmware and host tools from before and after this change do not understand each other. If your board has an older firmware:
 
-1. Keep your present `nfdevice`, and use it for the [update](#update). It writes and compares the new firmware, but gets no answer from it after the start, and ends with an error that says `flash complete, firmware started`.
-2. Build the newest host tools, and check the board with `nfdevice --port <port> info`.
+1. Keep your present `nfdevice`, and use it for the [update](#update). Wait for the line `flash: verified`: the new firmware is then on the board, and compared.
+2. The command then ends with an error, `No answer over NFCP within 20 s after start`, because it does not understand the new firmware. Ignore the error and its advice about the cable and the boot button. Do not restore the old firmware.
+3. Build the newest host tools, and check the board with `nfdevice --port <port> info`.
+4. [Compile the project again](#compile-the-project-again) and deploy it. Until then, the device can stop at a line of the old project.
 
-If you have only the newest `nfdevice`, start the boot loader [by hand](#after-an-interrupted-update) and use the option `--dfu` in place of `--port <port>`.
+This way has been tried on the NUCLEO-F746ZG and the Holybro Kakute F7 HDV. If you have only the newest `nfdevice`, start the boot loader [by hand](#after-an-interrupted-update) and use the option `--dfu` in place of `--port <port>`. For an older firmware, this has not been tried.
 
 ## Before the first update
 
