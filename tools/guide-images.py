@@ -28,12 +28,13 @@ SETTLE_PICTURES = 40
 
 # A place without a block, a wire or a legend in every view below.
 EMPTY = (650, 470)
-FIT = (344, 18)
+FIT = (459, 18)
 SEARCH = (110, 76)
 FOUND = (35, 123)
 LP_GAIN = (830, 362)
-BUILD = (150, 18)
+BUILD = (179, 18)
 REPLACE = (410, 442)
+CLOSE_MESSAGE = (338, 464)
 
 
 class GuideError(Exception):
@@ -301,15 +302,16 @@ def perform(editor):
     editor.click((545, 355))
     editor.choose((1000, 383), (950, 580))
     editor.settle()
+    editor.click(CLOSE_MESSAGE)
 
     # 8. Log the result
     editor.type(SEARCH, "print")
-    editor.drag(FOUND, (700, 356))
+    editor.drag(FOUND, (700, 352))
     editor.settle()
-    editor.fill((1000, 189), "result")
-    editor.choose((1000, 322), (914, 397))
-    editor.fill((1000, 361), "10")
-    editor.drag((597, 354), (648, 354))
+    editor.fill((1000, 204), "result")
+    editor.choose((1000, 337), (914, 412))
+    editor.fill((1000, 376), "10")
+    editor.drag((597, 350), (648, 350))
     editor.move(EMPTY)
     editor.shoot("result", 480, 36, 1200, 586)
     editor.click(EMPTY)

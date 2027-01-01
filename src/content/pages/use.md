@@ -132,7 +132,7 @@ These parts are in the firmware:
 
 - **Gyro and accelerometer:** drivers for the sensors MPU-6500 and MPU-6000. The one for the MPU-6000 has been tested on the flight controller Holybro Kakute F7 HDV. See [the axes and the noise of the sensor on that board](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/kakute-f7-hdv.md)
 - **Receiver:** modules that decode the protocols F.Port and CRSF. The one for CRSF has worked with an ExpressLRS receiver
-- **Motor output:** DShot 300 and 600. At DShot 600, it has run motors without propellers at a low throttle, on the four outputs of the Kakute F7 HDV. These tests ran with earlier versions. A measurement of the pulses at DShot 600 with the present version is still missing. The ESC has to stop the motor by itself when the signal ends, see [Failsafe of the ESC](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/modules/receivers_outputs.md#failsafe-of-the-esc)
+- **Motor output:** DShot 300 and 600. At DShot 600, it has run motors without propellers at a low throttle, on the four outputs of the Kakute F7 HDV. These tests ran with earlier versions. With the present version, the pulses at the rates of DShot 300 and 600 were measured and right on one output of the NUCLEO-F746ZG and one of the NUCLEO-F722ZE, without an ESC. The ESC has to stop the motor by itself when the signal ends, see [Failsafe of the ESC](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/modules/receivers_outputs.md#failsafe-of-the-esc)
 - **Arming:** modules that give the motor output a permit to run, which expires after a short time. They have passed unit tests, and the switch sequence a trial on one board without an ESC or a motor. In the tests with motors, they started with a permit and stopped when it ended. These tests ran before the gate got its inputs `arm_criteria` and `run_criteria`. See [Arming](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/system/arming.md)
 - **Filters:** low-pass, high-pass, notch and band-pass, with a fixed frequency or one that moves. See [Filters](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/filters.md)
 - **Servo output:** the pulse signal that servos use. It starts with the first value of the configuration, and a servo that has power moves to that position. See [Servos](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/modules/receivers_outputs.md#servos)
@@ -141,7 +141,7 @@ These parts are in the firmware:
 ### What is missing
 
 - A block for PID control
-- A measurement of the pulses at DShot 600 with the present version
+- A measurement of the motor pulses on four outputs at the same time
 - A test of the motor output with propellers, at a higher throttle, and with a different throttle on each motor
 - Attitude estimation, which works out the angle of the drone from its sensors
 - Failsafe handling for a drone

@@ -205,6 +205,8 @@ An input takes a wire or a param. With a param, you can tune the gain later:
 3. In the field **Default**, enter `2.0`.
 4. Click the block `scale`. For **b**, choose `param scale_gain`.
 
+After the second step, the editor shows the message `Scenarios not checked`. A scenario is a test of a project, and the editor cannot check the one of this example while the project has an error. Close the message, this guide does not use the scenario.
+
 <figure class="shot narrow">
 <div>
 
