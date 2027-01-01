@@ -29,7 +29,7 @@ Each module has a description file next to its C file, with its arguments, outpu
 
 ```kdl
 module sub_f {
-    doc "Subtracts one float link from another on each run of a schedule."
+    doc "Subtracts the float link `neg` from `pos` on each run of a schedule."
     symbol difference
     arg schedule kind=scheduler dir=in {
         doc "Schedule that runs the subtraction."
@@ -121,7 +121,7 @@ A heartbeat shows that its source ran, and not that the values of the schedule a
 
 The compiler shows where a schedule reads another one without a monitor, and warns about a monitor that stops together with its source. Neither blocks the build: a project decides itself which values need a monitor. [Heartbeats](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/formats/nfgraph.md#heartbeats) describes these checks.
 
-The heartbeat modules have passed unit tests and a trial on one board without an ESC or a motor. They replace the module `sch_monitor`: a configuration that uses it does not load and has to be adapted. [Heartbeat of a schedule](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/modules/arming.md#heartbeat-of-a-schedule) has an example and the limits.
+The heartbeat modules have passed unit tests. They replace the module `sch_monitor`: a configuration that uses it does not load and has to be adapted. [Heartbeat of a schedule](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/modules/arming.md#heartbeat-of-a-schedule) has an example and the limits.
 
 ## Build and test the firmware
 

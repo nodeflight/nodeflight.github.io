@@ -257,7 +257,9 @@ Compile the project:
 1. Click **Build**, the hammer in the button bar.
 2. The editor proposes the directory `build` of the project. The example comes with the output of an earlier build in it, so choose **Replace**.
 
-The files are the same as those of the program `nfbuild` on the command line. The editor can connect to a board and compare it with the project, but it cannot deploy yet, so the next steps need the command line. The example is made for the development board NUCLEO-F746ZG. To flash the board, deploy the project, read the log and tune `scale_gain` while it runs, continue with [Using NodeFlight](/use/). To see in the editor what the board runs, see [Compare in the editor](/use/#compare-in-the-editor).
+The files are the same as those of the program `nfbuild` on the command line. The example is made for the development board NUCLEO-F746ZG. To flash the board, deploy the project, read the log and tune `scale_gain` while it runs, continue with [Using NodeFlight](/use/). Those steps use the command line. The editor can deploy the project too, see [Use the editor with a board](/use/#use-the-editor-with-a-board).
+
+Without a board, the editor can run the blocks in a [simulation](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/nfgui.md#simulation), on a computer with Linux. It needs the native firmware, and a project with the catalog of that same build.
 
 ## Next steps
 

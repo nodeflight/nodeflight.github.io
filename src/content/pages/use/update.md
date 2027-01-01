@@ -18,6 +18,15 @@ summary: Update over USB, go back to a backup, and recover from an interrupted u
 
 Do not update a board over USB if you cannot reach its boot pin or boot button, or connect a debug probe. After an interrupted update, you can need one of them.
 
+## Update the firmware and the host tools together
+
+The control protocol changed on 1 January 2027. Firmware and host tools from before and after this change do not understand each other. If your board has an older firmware:
+
+1. Keep your present `nfdevice`, and use it for the [update](#update). It writes and compares the new firmware, but gets no answer from it after the start, and ends with an error that says `flash complete, firmware started`.
+2. Build the newest host tools, and check the board with `nfdevice --port <port> info`.
+
+If you have only the newest `nfdevice`, start the boot loader [by hand](#after-an-interrupted-update) and use the option `--dfu` in place of `--port <port>`.
+
 ## Before the first update
 
 - **NodeFlight runs on the board.** Install it once over ST-LINK, see [Flash the board](/use/#flash-the-board). Firmware from before the update command does not know the request for the boot loader, and `nfdevice` says `Not supported by device` or `Unknown request`. Install a newer one over ST-LINK too.
@@ -57,9 +66,9 @@ The command compares the board and the chip with the firmware before it writes a
 
 ## Compile the project again
 
-The project on the card was compiled for the old firmware. The update warns when it does not load with the new one. To deploy again, import the new catalog and compile the project, as in [Compile the project](/use/#compile-the-project). Build the newest host tools first: older ones can reject the catalog of a newer firmware. The newest host tools need the newest firmware too: at an older one, `deploy`, `info` and `reset` end with `[protocol error]`. `update` works with both, so update the firmware first.
+The project on the card was compiled for the old firmware. The update warns when it does not load with the new one. To deploy again, import the new catalog and compile the project, as in [Compile the project](/use/#compile-the-project). Build the host tools of the same date first: older ones can reject the catalog of a newer firmware.
 
-The firmware has no release yet, and a module can change its meaning. The last such change is in `der_f`, on 28 December 2026: its value `cutoff` is now in rad/s and not in Hz. A project from before that date still compiles, with a cut-off frequency that is 6.28 times too low. Multiply the value in the file by 6.2832. See [Derivative](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/modules/calculation.md#derivatives).
+The firmware has no release yet, and a module can change its meaning. One such change is in `der_f`, on 28 December 2026: its value `cutoff` is now in rad/s and not in Hz. A project from before that date still compiles, with a cut-off frequency that is 6.28 times too low. Multiply the value in the file by 6.2832. See [Derivative](https://github.com/nodeflight/nodeflight-fw/blob/main/docs/modules/calculation.md#derivatives).
 
 ## Go back to the old firmware
 

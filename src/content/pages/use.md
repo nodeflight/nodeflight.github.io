@@ -24,7 +24,7 @@ components: [nfdevice, quadcopter]
 - **Two USB connections.** ST-LINK flashes the firmware. The USB port of the chip carries the log, the params and the files.
 - **The host programs `nfutil`, `nfbuild` and `nfdevice`.** There are no downloads. The [README of nodeflight-tools](https://github.com/nodeflight/nodeflight-tools/blob/main/README.md) describes how to build them from source.
 
-Deployment works from the command line. The steps below follow the documentation of the repositories. They are an outline, not a tested tutorial. In the commands, replace the names in angle brackets, `bench.nfproj` with your project file, and `nucleo-f722ze` with your board.
+The steps below use the command line, and follow the documentation of the repositories. They are an outline, not a tested tutorial. In the commands, replace the names in angle brackets, `bench.nfproj` with your project file, and `nucleo-f722ze` with your board.
 
 ## Flash the board
 
@@ -68,15 +68,18 @@ nfdevice --port <port> info build
 
 When the device rejects a line, `deploy` reports the line and the block in the project that it comes from. You can repeat the command after every failure.
 
-## Compare in the editor
+## Use the editor with a board
 
-The [graphical editor](/build/) shows the state of a device beside the diagram. Choose **Connect device** in the menu of the window, select the port and press **Connect**. The editor only reads: it writes nothing to the device.
+The [graphical editor](/build/) shows the state of a device beside the diagram. Choose **Connect device** in the menu of the window, select the port and press **Connect**.
 
 - The panel **Device** has the values of `nfdevice info`, such as the uptime and the timing of the schedules.
 - The panel and the status bar tell whether the device runs the open project, the same configuration with other values, or another configuration.
 - When the device has stopped loading at a line, the panel leads to the block that the line comes from. This needs the same project in the editor as on the device.
 - The panel **Log** shows the log lines of the device from the connection on, and can search and copy them.
 - **Files** in the panel **Device** shows the files of the device. You can open a file and save a copy of it on the computer.
+- **Live values** shows the values at the wires while the device runs, when the configuration of the device has a [monitor module](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/nfgui.md#live-values).
+
+The editor changes three things on a device, each one only after you ask for it: the value of a param, the files of the project with **Deploy**, and the firmware with **Update firmware**. A deployment first shows which files it writes and which changed values the restart loses, and can keep those values in the project. See [Deployment and restart](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/nfgui.md#deployment-and-restart).
 
 While the editor is connected, `nfdevice` cannot use the port. Press **Disconnect** before you run a command. See [Device](https://github.com/nodeflight/nodeflight-tools/blob/main/docs/nfgui.md#device) for all messages.
 

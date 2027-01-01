@@ -62,7 +62,7 @@ nfmcp:
 
 nfgui:
   name: Graphical editor
-  summary: Creates projects, edits their graphs and the values of their params, and compiles them. It cannot deploy or simulate yet.
+  summary: Creates projects, edits their graphs and the values of their params, compiles and simulates them, and deploys them to a device.
   state: in development
   source: { repository: nodeflight-tools, path: docs/nfgui.md }
 
@@ -74,9 +74,9 @@ nfsim:
 
 live-view:
   name: Live signal view
-  summary: Streams signals to the host programs while the device runs.
-  state: planned
-  source: { repository: nodeflight-tools, path: docs/nfcp.md }
+  summary: Shows the signals of a running device, at the wires of the graphical editor, in a plot, or as text of nfdevice.
+  state: in development
+  source: { repository: nodeflight-tools, path: docs/nfgui.md }
 
 vscode:
   name: VS Code extension

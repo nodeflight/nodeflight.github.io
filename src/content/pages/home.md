@@ -14,4 +14,4 @@ chain:
   device: The firmware loads the list and runs the blocks at fixed rates.
 ---
 
-The firmware runs on STM32F7 development boards and, with partial support, on the nRF52840. The command-line tools compile and deploy projects. A project is a set of text files. The graphical editor changes its diagrams and values and compiles it, and cannot deploy or simulate yet.
+The firmware runs on STM32F7 development boards and, with partial support, on the nRF52840. The command-line tools compile and deploy projects. A project is a set of text files. The graphical editor changes its diagrams and values, compiles it, simulates it on a computer with Linux, and deploys it to a device.
